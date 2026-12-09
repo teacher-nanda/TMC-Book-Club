@@ -370,6 +370,26 @@ body.notes-open .fab{display:none}
 .tgroup summary h2{margin:0}
 @media (max-width:620px){.timeline li{grid-template-columns:1fr}}
 @media print{.tgroup:not([open])>.timeline{display:block}}
+
+.plotbtn{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--star);background:rgba(20,10,35,.96);border:2px solid var(--star);border-radius:16px;padding:14px 20px;margin-top:22px;box-shadow:0 10px 28px rgba(0,0,0,.4);transition:transform .2s;max-width:340px}
+.plotbtn:hover{transform:translateY(-3px)}
+.plotbtn b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1}
+.plotbtn small{display:block;font-size:1.19rem;color:#F4E9C9;margin-top:2px}
+@media (min-width:761px){.home-hero .plotbtn{position:absolute;right:16px;bottom:34px;margin-top:0;width:240px}}
+/* THE PLOT page: its own dark look */
+#plot{--bg:#1B1530;--surface:#271F45;--surface2:#2E2551;--ink:#F6EFE0;--muted:#CFC6E6;--line:rgba(247,196,106,.35);--accent:#F7C46A;--accent-ink:#1B1530;background:var(--bg);color:var(--ink);min-height:100vh}
+#plot .card{background:var(--surface);border-color:var(--line);box-shadow:none}
+#plot .sec-head h2,#plot .tgroup summary h2{color:var(--ink)}
+#plot .intro{color:var(--muted)}
+#plot .badge{background:var(--accent);color:var(--accent-ink)}
+.timeline{padding-left:30px;border-left:4px solid var(--accent)}
+.timeline li{grid-template-columns:260px 1fr;gap:6px 24px;padding:12px 0 14px 22px;border-bottom:1px solid var(--line)}
+.timeline li:last-child{border-bottom:0}
+.timeline li::before{left:-41px;top:20px;width:16px;height:16px;border:4px solid var(--bg)}
+.timeline .cn{font-size:1.45rem;font-weight:800;color:var(--accent);white-space:nowrap}
+.timeline .ct{font-size:1.3rem;line-height:1.5;color:var(--ink)}
+@media (max-width:900px){.timeline li{grid-template-columns:200px 1fr}}
+@media (max-width:620px){.timeline li{grid-template-columns:1fr}.timeline .cn{font-size:1.3rem}}
 </style>
 
 </head>
@@ -382,7 +402,8 @@ body.notes-open .fab{display:none}
       <p class="label eyebrow">Book Club</p>
       <h1>Peck &amp; Peck</h1>
       <p class="by">a novel by Bonnie Garmus</p>
-      <div class="chapters"><a class="chbtn" href="#chapter1">Session 1 · Chapters 1–14 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter2">Session 2 · Chapters 15–30 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter3">Session 3 · Chapters 31–34 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter4">Session 4 · Chapters 35–45 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter5">Session 5 · Chapters 46–55 <span aria-hidden="true">→</span></a><a class="chbtn" href="#plot">The Plot · Chapters 1–55 <span aria-hidden="true">→</span></a></div>
+      <div class="chapters"><a class="chbtn" href="#chapter1">Session 1 · Chapters 1–14 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter2">Session 2 · Chapters 15–30 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter3">Session 3 · Chapters 31–34 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter4">Session 4 · Chapters 35–45 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter5">Session 5 · Chapters 46–55 <span aria-hidden="true">→</span></a></div>
+      <a class="plotbtn" href="#plot"><span class="pb-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M11 5h9M11 12h9M11 19h6"/></svg></span><span class="pb-txt"><b>The Plot</b><small>Chapters 1–55 · quick refresher</small></span></a>
       <img class="cover-img" src="covers/peck-and-peck.jpg" alt="Cover of Peck &amp; Peck by Bonnie Garmus" width="178">
       <div class="pr-head"><p class="pr-big">Check out our Book Club!</p><p class="pr-sub">Read along with us, and see what we think, at</p><a href="https://teacher-nanda.github.io/Whistler/">teacher-nanda.github.io/Whistler</a></div>
     </div>
