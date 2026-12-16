@@ -371,13 +371,13 @@ body.notes-open .fab{display:none}
 @media (max-width:620px){.timeline li{grid-template-columns:1fr}}
 @media print{.tgroup:not([open])>.timeline{display:block}}
 
-.plotbtn{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--star);background:rgba(20,10,35,.96);border:2px solid var(--star);border-radius:16px;padding:14px 20px;margin-top:22px;box-shadow:0 10px 28px rgba(0,0,0,.4);transition:transform .2s;max-width:340px}
+.plotbtn{display:flex;align-items:center;gap:14px;text-decoration:none;color:#1D2430;background:#FAE3B0;border:0;border-radius:16px;padding:14px 20px;margin-top:22px;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .2s;max-width:340px}
 .plotbtn:hover{transform:translateY(-3px)}
 .plotbtn b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1}
-.plotbtn small{display:block;font-size:1.19rem;color:#F4E9C9;margin-top:2px}
-@media (min-width:761px){.home-hero .plotbtn{position:absolute;right:16px;bottom:34px;margin-top:0;width:240px}}
+.plotbtn small{display:block;font-size:1.19rem;color:#4A3B20;margin-top:2px}
+@media (min-width:761px){.home-hero .plotbtn{position:absolute;right:16px;bottom:34px;margin-top:0;width:240px}.home-hero .plotbtn.vocbtn{bottom:178px}}
 /* THE PLOT page: its own dark look */
-#plot{--bg:#1B1530;--surface:#271F45;--surface2:#2E2551;--ink:#F6EFE0;--muted:#CFC6E6;--line:rgba(247,196,106,.35);--accent:#F7C46A;--accent-ink:#1B1530;background:var(--bg);color:var(--ink);min-height:100vh}
+#plot{--bg:#EEF4EF;--surface:#FFFFFF;--surface2:#E1ECE5;--ink:#1D2B2A;--muted:#46585A;--line:rgba(36,98,86,.28);--accent:#246256;--accent-ink:#FFFFFF;background:var(--bg);color:var(--ink);min-height:100vh}
 #plot .card{background:var(--surface);border-color:var(--line);box-shadow:none}
 #plot .sec-head h2,#plot .tgroup summary h2{color:var(--ink)}
 #plot .intro{color:var(--muted)}
@@ -404,7 +404,7 @@ body.notes-open .fab{display:none}
       <h1>Peck &amp; Peck</h1>
       <p class="by">a novel by Bonnie Garmus</p>
       <div class="chapters"><a class="chbtn" href="#chapter1">Session 1 · Chapters 1–14 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter2">Session 2 · Chapters 15–30 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter3">Session 3 · Chapters 31–34 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter4">Session 4 · Chapters 35–45 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter5">Session 5 · Chapters 46–56 <span aria-hidden="true">→</span></a><a class="chbtn" href="#chapter6">Session 6 · Chapters 57–84 <span aria-hidden="true">→</span></a></div>
-      <a class="plotbtn" href="#plot"><span class="pb-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M11 5h9M11 12h9M11 19h6"/></svg></span><span class="pb-txt"><b>The Plot</b><small>Chapters 1–84 · quick refresher</small></span></a>
+      <a class="plotbtn" href="#plot"><span class="pb-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><path d="M11 5h9M11 12h9M11 19h6"/></svg></span><span class="pb-txt"><b>The Plot</b><small>Chapters 1–84 · quick refresher</small></span></a><a class="plotbtn vocbtn" href="#vocabulary"><span class="pb-ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4z"/><path d="M20 5h-3a3 3 0 0 0-3 3"/><path d="M20 5v12h-5"/></svg></span><span class="pb-txt"><b>Vocabulary</b><small>10 words · challenges</small></span></a>
       <img class="cover-img" src="covers/peck-and-peck.jpg" alt="Cover of Peck &amp; Peck by Bonnie Garmus" width="178">
       <div class="pr-head"><p class="pr-big">Check out our Book Club!</p><p class="pr-sub">Read along with us, and see what we think, at</p><a href="https://teacher-nanda.github.io/Whistler/">teacher-nanda.github.io/Whistler</a></div>
     </div>
@@ -459,7 +459,7 @@ body.notes-open .fab{display:none}
 <!-- 1 WARM-UP -->
 <section class="step" id="c1-warmup">
   <div class="sec-head"><span class="badge">Step 1 · 5 min</span><h2>Warm-up</h2></div>
-  <p class="intro">We read the sample of the book, Chapters 1 to 14. Start with one easy&nbsp;question.</p>
+  <p class="intro">We read Chapters 1 to 14. Start with one easy&nbsp;question.</p>
   <div class="pick" id="c1-pick">
     <div class="card"><span class="label">Question A</span><p>If you could <b>be</b> anything, not just do something, when you grow up, what would you&nbsp;be?</p></div>
     <div class="card"><span class="label">Question B</span><p>Have you ever told a small lie to protect someone you love? What&nbsp;happened?</p></div>
@@ -471,7 +471,7 @@ body.notes-open .fab{display:none}
 <!-- 2 STORY -->
 <section class="step" id="c1-story">
   <div class="sec-head"><span class="badge">Step 2 · 8 min</span><h2>The story so far</h2></div>
-  <p class="intro">A one-minute reminder of the sample, then the two parts of Batter’s&nbsp;life.</p>
+  <p class="intro">A one-minute reminder of Chapters 1 to 14, then the two parts of Batter’s&nbsp;life.</p>
   <div class="sixty">
     <div class="card"><b class="lead">Who is Batter?</b>A man in prison who tells his own story. He was named after a dog and loves <mark class="k">poetry</mark>, but he has not written&nbsp;any.</div>
     <div class="card"><b class="lead">What is Peck &amp; Peck?</b>A rare, expensive <mark class="k">poetry quarterly</mark> with a quail egg on every cover. Batter first read it as a child, and it later&nbsp;closed.</div>
@@ -699,7 +699,7 @@ body.notes-open .fab{display:none}
 
 </main>
 
-<footer class="wrap">Based on the club’s reading highlights from Chapters 1–14 of Peck &amp; Peck by Bonnie Garmus (Kindle sample).</footer>
+<footer class="wrap">Based on the club’s reading highlights from Chapters 1–14 of Peck &amp; Peck by Bonnie Garmus.</footer>
 
 <button class="fab" id="c1-fab" type="button" aria-controls="c1-drawer" aria-expanded="false">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -996,7 +996,7 @@ body.notes-open .fab{display:none}
 
 </main>
 
-<footer class="wrap">Based on the club’s reading highlights from Chapters 15–30 of Peck &amp; Peck by Bonnie Garmus (Kindle sample).</footer>
+<footer class="wrap">Based on the club’s reading highlights from Chapters 15–30 of Peck &amp; Peck by Bonnie Garmus.</footer>
 
 <button class="fab" id="c2-fab" type="button" aria-controls="c2-drawer" aria-expanded="false">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -1297,7 +1297,7 @@ body.notes-open .fab{display:none}
 
 </main>
 
-<footer class="wrap">Based on the club’s reading highlights from Chapters 31–34 of Peck &amp; Peck by Bonnie Garmus (Kindle sample).</footer>
+<footer class="wrap">Based on the club’s reading highlights from Chapters 31–34 of Peck &amp; Peck by Bonnie Garmus.</footer>
 
 <button class="fab" id="c3-fab" type="button" aria-controls="c3-drawer" aria-expanded="false">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -1600,7 +1600,7 @@ body.notes-open .fab{display:none}
 
 </main>
 
-<footer class="wrap">Based on the club’s reading highlights from Chapters 35–45 of Peck &amp; Peck by Bonnie Garmus (Kindle sample).</footer>
+<footer class="wrap">Based on the club’s reading highlights from Chapters 35–45 of Peck &amp; Peck by Bonnie Garmus.</footer>
 
 <button class="fab" id="c4-fab" type="button" aria-controls="c4-drawer" aria-expanded="false">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -1906,7 +1906,7 @@ body.notes-open .fab{display:none}
 
 </main>
 
-<footer class="wrap">Based on the club’s reading highlights from Chapters 46–56 of Peck &amp; Peck by Bonnie Garmus (Kindle sample).</footer>
+<footer class="wrap">Based on the club’s reading highlights from Chapters 46–56 of Peck &amp; Peck by Bonnie Garmus.</footer>
 
 <button class="fab" id="c5-fab" type="button" aria-controls="c5-drawer" aria-expanded="false">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -1949,9 +1949,8 @@ body.notes-open .fab{display:none}
       <li><a href="#c6-story" data-s="c6-story"><span class="n">2</span>The&nbsp;story</a></li>
       <li><a href="#c6-people" data-s="c6-people"><span class="n">3</span>The&nbsp;people</a></li>
       <li><a href="#c6-close" data-s="c6-close"><span class="n">4</span>Words &amp;&nbsp;quotes</a></li>
-      <li><a href="#c6-vocab" data-s="c6-vocab"><span class="n">5</span>Vocabulary</a></li>
-      <li><a href="#c6-discuss" data-s="c6-discuss"><span class="n">6</span>Discuss</a></li>
-      <li><a href="#c6-wrapup" data-s="c6-wrapup"><span class="n">7</span>Wrap-up</a></li>
+      <li><a href="#c6-discuss" data-s="c6-discuss"><span class="n">5</span>Discuss</a></li>
+      <li><a href="#c6-wrapup" data-s="c6-wrapup"><span class="n">6</span>Wrap-up</a></li>
     </ol>
   </div>
 </nav>
@@ -2122,66 +2121,9 @@ body.notes-open .fab{display:none}
   </div>
 </section>
 
-<!-- 5 YOUR VOCABULARY -->
-<section class="step" id="c6-vocab">
-  <div class="sec-head"><span class="badge">Step 5 · 12 min</span><h2>Your vocabulary</h2></div>
-  <p class="intro">These are the words and phrases you saved while reading. Tap a card for the meaning, then try a&nbsp;challenge.</p>
-  <div class="words w5">
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">to and fro</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">moving in one direction and then back again, many&nbsp;times</span><span class="ex">Chapter 21 · Example: He walked to and fro outside the&nbsp;door.</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">Figures.</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a short answer that means “That is not a&nbsp;surprise”</span><span class="ex">Chapter 29 · Example: He forgot his keys again.&nbsp;“Figures.”</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">a dive bar</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a cheap, simple bar that is often old and a bit&nbsp;dirty</span><span class="ex">Chapter 41 · Example: They ended the night at a dive&nbsp;bar.</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">trite</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">not original; so common that it has lost its&nbsp;power</span><span class="ex">Chapter 41 · In the book: “not only painfully unimaginative but&nbsp;obvious”</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">whatnot</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">and other similar things&nbsp;(informal)</span><span class="ex">Chapter 44 · In the book: “For all your Ph.D.s and whatnot, you’re a bunch of world-class&nbsp;idiots.”</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">peccadillo</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a small fault that is not&nbsp;serious</span><span class="ex">Chapter 46 · In the book: “Everyone’s got their&nbsp;peccadilloes.”</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">blurter</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a person who says what they think without&nbsp;waiting</span><span class="ex">Chapter 46 · In the book: “You’re a blurter, you know&nbsp;that.”</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">ruthlessly</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">in a way that shows no kindness or&nbsp;pity</span><span class="ex">Chapter 53 · Example: The editor cut the poem&nbsp;ruthlessly.</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">play your cards close to your chest</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">to keep your plans or feelings&nbsp;secret</span><span class="ex">Chapter 57 · In the book: “You play your cards pretty close to your&nbsp;chest.”</span></span></button>
-    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">split hairs</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">to argue about very small&nbsp;differences</span><span class="ex">Chapter 74 · In the book: “But let’s not split&nbsp;hairs.”</span></span></button>
-  </div>
-  <div class="words-head" style="margin-top:34px"><h3>Vocabulary challenges</h3><p class="tip">Open a card for the steps. Choose the ones you like.</p></div>
-  <div class="quotes">
-    <article class="card quote">
-      <blockquote>Two truths and a&nbsp;lie</blockquote>
-      <p class="ctx">Words: to and fro · a dive bar ·&nbsp;whatnot</p>
-      <div class="reveal" hidden>Each person writes three sentences about last weekend: two true and one false. Use one saved expression in each sentence. The other person guesses the lie, then asks one follow-up question.</div>
-      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
-    </article>
-    <article class="card quote">
-      <blockquote>Trite or&nbsp;fresh?</blockquote>
-      <p class="ctx">Word:&nbsp;trite</p>
-      <div class="reveal" hidden>The teacher reads four famous phrases, like “Time heals all wounds.” Vote: trite or fresh? Then each person says one fresh line about the same idea. Which one would a poetry editor keep?</div>
-      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
-    </article>
-    <article class="card quote">
-      <blockquote>Poker&nbsp;face</blockquote>
-      <p class="ctx">Phrase: play your cards close to your&nbsp;chest</p>
-      <div class="reveal" hidden>One person secretly chooses a number from 1 to 20. The other asks five yes-or-no questions. The first person tries not to give anything away. Then talk about which character in the book plays their cards close to the chest.</div>
-      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
-    </article>
-    <article class="card quote">
-      <blockquote>That&nbsp;figures!</blockquote>
-      <p class="ctx">Phrase:&nbsp;Figures.</p>
-      <div class="reveal" hidden>The teacher says something that is not really a surprise, like “The bus was late again.” Answer with “Figures.” and add one reason why. Then switch roles and invent three of your own.</div>
-      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
-    </article>
-    <article class="card quote">
-      <blockquote>Ruthless or splitting&nbsp;hairs?</blockquote>
-      <p class="ctx">Words: ruthlessly · split&nbsp;hairs</p>
-      <div class="reveal" hidden>Read three situations: a boss cuts a team to save money, a friend corrects your grammar, a judge refuses to accept a small mistake. For each one, decide: ruthless, or splitting hairs? Defend your choice.</div>
-      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
-    </article>
-    <article class="card quote">
-      <blockquote>Peccadillo or a big&nbsp;problem?</blockquote>
-      <p class="ctx">Words: peccadillo ·&nbsp;blurter</p>
-      <div class="reveal" hidden>Rank six habits from the smallest peccadillo to the biggest problem: being late, saying everything you think, forgetting a birthday, telling white lies, borrowing without asking, gossiping. Where do you draw the line? Are you a blurter?</div>
-      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
-    </article>
-  </div>
-</section>
-
-<!-- 6 DISCUSS -->
+<!-- 5 DISCUSS -->
 <section class="step" id="c6-discuss">
-  <div class="sec-head"><span class="badge">Step 6 · 15 min</span><h2>Let’s discuss</h2></div>
+  <div class="sec-head"><span class="badge">Step 5 · 15 min</span><h2>Let’s discuss</h2></div>
 
   <p class="tip">You do not need every question. Choose <b>the ones your group likes</b>. Tick a question when you have talked about&nbsp;it.</p>
   <div class="progress"><span id="c6-progTxt">0 of 14 discussed</span><div class="bar"><i id="c6-progBar"></i></div></div>
@@ -2264,7 +2206,7 @@ body.notes-open .fab{display:none}
 
 <!-- 6 WRAP-UP -->
 <section class="step" id="c6-wrapup">
-  <div class="sec-head"><span class="badge">Step 7 · 5 min</span><h2>Wrap-up</h2></div>
+  <div class="sec-head"><span class="badge">Step 6 · 5 min</span><h2>Wrap-up</h2></div>
   <p class="intro">Before we stop, share one thought&nbsp;each.</p>
   <div class="wrapgrid">
     <div class="card"><h3>Final thoughts</h3><ul><li>Which character would you like to meet, and what would you&nbsp;ask?</li><li>Which line from the book will you keep, and&nbsp;why?</li><li>What did you like most about our six&nbsp;sessions?</li></ul><div class="pick-bar"><button class="btn small" id="c6-predNote" type="button">Add these to my notes</button></div></div>
@@ -2276,7 +2218,7 @@ body.notes-open .fab{display:none}
 
 </main>
 
-<footer class="wrap">Based on the club’s reading highlights from Chapters 57–84 of Peck &amp; Peck by Bonnie Garmus (Kindle sample).</footer>
+<footer class="wrap">Based on the club’s reading highlights from Chapters 57–84 of Peck &amp; Peck by Bonnie Garmus.</footer>
 
 <button class="fab" id="c6-fab" type="button" aria-controls="c6-drawer" aria-expanded="false">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -2414,8 +2356,85 @@ body.notes-open .fab{display:none}
 <li><span class="cn">Chapter 84</span><span class="ct">Batter, now married to Wren, and Dexter become the new Editors in&nbsp;Chief.</span></li>
 </ol></details></section>
 </main>
-<footer class="wrap">Based on the club’s reading highlights from Chapters 1–84 of Peck &amp; Peck by Bonnie Garmus (Kindle sample).</footer>
+<footer class="wrap">Based on the club’s reading highlights from Chapters 1–84 of Peck &amp; Peck by Bonnie Garmus.</footer>
 </div><!-- /plot -->
+
+<div id="vocabulary" hidden>
+<header class="hero">
+  <svg class="hero-art" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="glow10" cx="22%" cy="100%" r="70%"><stop offset="0" stop-color="#F7C46A" stop-opacity=".55"/><stop offset="1" stop-color="#F7C46A" stop-opacity="0"/></radialGradient></defs><rect x="0" y="0" width="1200" height="480" fill="url(#glow10)"/><g id="stars10"></g><g fill="#1d1226" opacity=".55"><rect x="470" y="388" width="49" height="92"/><rect x="523" y="350" width="38" height="130"/><rect x="562" y="376" width="37" height="104"/><rect x="605" y="296" width="45" height="184"/><rect x="651" y="304" width="43" height="176"/><rect x="935" y="319" width="58" height="161"/><rect x="996" y="302" width="52" height="178"/><rect x="1049" y="300" width="49" height="180"/><rect x="1104" y="333" width="56" height="147"/><rect x="1162" y="283" width="68" height="197"/></g><g fill="#F7C46A"><rect x="1071" y="423" width="5" height="7" opacity="0.85"/><rect x="981" y="230" width="5" height="7" opacity="0.85"/><rect x="1058" y="374" width="5" height="7" opacity="0.85"/><rect x="1063" y="351" width="5" height="7" opacity="0.85"/><rect x="894" y="223" width="5" height="7" opacity="0.85"/><rect x="499" y="290" width="5" height="7" opacity="0.4"/><rect x="1026" y="278" width="5" height="7" opacity="0.25"/><rect x="773" y="461" width="5" height="7" opacity="0.85"/><rect x="635" y="241" width="5" height="7" opacity="0.25"/><rect x="884" y="214" width="5" height="7" opacity="0.25"/><rect x="959" y="341" width="5" height="7" opacity="0.85"/><rect x="994" y="308" width="5" height="7" opacity="0.4"/><rect x="1036" y="446" width="5" height="7" opacity="0.6"/><rect x="560" y="310" width="5" height="7" opacity="0.6"/><rect x="798" y="274" width="5" height="7" opacity="0.6"/><rect x="876" y="433" width="5" height="7" opacity="0.6"/><rect x="932" y="227" width="5" height="7" opacity="0.6"/><rect x="965" y="262" width="5" height="7" opacity="0.25"/><rect x="1172" y="442" width="5" height="7" opacity="0.85"/><rect x="865" y="197" width="5" height="7" opacity="0.6"/><rect x="574" y="337" width="5" height="7" opacity="0.25"/><rect x="522" y="420" width="5" height="7" opacity="0.25"/><rect x="741" y="271" width="5" height="7" opacity="0.85"/><rect x="1058" y="436" width="5" height="7" opacity="0.85"/><rect x="524" y="446" width="5" height="7" opacity="0.25"/><rect x="965" y="231" width="5" height="7" opacity="0.85"/><rect x="717" y="419" width="5" height="7" opacity="0.6"/><rect x="1174" y="233" width="5" height="7" opacity="0.25"/><rect x="537" y="360" width="5" height="7" opacity="0.85"/><rect x="924" y="367" width="5" height="7" opacity="0.25"/><rect x="1113" y="344" width="5" height="7" opacity="0.85"/><rect x="799" y="470" width="5" height="7" opacity="0.25"/><rect x="921" y="387" width="5" height="7" opacity="0.25"/><rect x="1165" y="368" width="5" height="7" opacity="0.85"/><rect x="1010" y="191" width="5" height="7" opacity="0.4"/><rect x="737" y="317" width="5" height="7" opacity="0.85"/><rect x="1004" y="359" width="5" height="7" opacity="0.6"/><rect x="729" y="351" width="5" height="7" opacity="0.85"/><rect x="806" y="191" width="5" height="7" opacity="0.6"/><rect x="710" y="364" width="5" height="7" opacity="0.25"/><rect x="656" y="448" width="5" height="7" opacity="0.25"/><rect x="1069" y="394" width="5" height="7" opacity="0.6"/><rect x="611" y="361" width="5" height="7" opacity="0.25"/><rect x="802" y="365" width="5" height="7" opacity="0.85"/><rect x="1108" y="470" width="5" height="7" opacity="0.85"/><rect x="1065" y="252" width="5" height="7" opacity="0.85"/><rect x="1075" y="192" width="5" height="7" opacity="0.25"/><rect x="639" y="426" width="5" height="7" opacity="0.4"/><rect x="1151" y="290" width="5" height="7" opacity="0.6"/><rect x="857" y="397" width="5" height="7" opacity="0.4"/><rect x="1050" y="456" width="5" height="7" opacity="0.25"/><rect x="1022" y="429" width="5" height="7" opacity="0.4"/><rect x="1181" y="363" width="5" height="7" opacity="0.85"/><rect x="1099" y="398" width="5" height="7" opacity="0.25"/><rect x="758" y="362" width="5" height="7" opacity="0.4"/><rect x="759" y="372" width="5" height="7" opacity="0.4"/><rect x="541" y="428" width="5" height="7" opacity="0.4"/><rect x="581" y="224" width="5" height="7" opacity="0.6"/><rect x="690" y="226" width="5" height="7" opacity="0.85"/><rect x="1028" y="272" width="5" height="7" opacity="0.4"/><rect x="809" y="270" width="5" height="7" opacity="0.25"/><rect x="857" y="404" width="5" height="7" opacity="0.4"/><rect x="909" y="277" width="5" height="7" opacity="0.6"/><rect x="1063" y="265" width="5" height="7" opacity="0.4"/><rect x="970" y="432" width="5" height="7" opacity="0.85"/><rect x="958" y="277" width="5" height="7" opacity="0.85"/><rect x="550" y="406" width="5" height="7" opacity="0.6"/><rect x="932" y="316" width="5" height="7" opacity="0.25"/><rect x="942" y="360" width="5" height="7" opacity="0.85"/><rect x="1147" y="276" width="5" height="7" opacity="0.25"/></g><rect x="708" y="150" width="214" height="330" fill="#2a1a2f"/><rect x="700" y="140" width="230" height="13" fill="#3b2640"/><g><rect x="728" y="172" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="728" y="220" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="728" y="268" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="728" y="316" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="728" y="364" width="26" height="32" rx="12" fill="#4a3350" opacity="0.8"/><rect x="728" y="412" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="775" y="172" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="775" y="220" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="775" y="268" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="775" y="316" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="775" y="364" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="775" y="412" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="822" y="172" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="822" y="220" width="26" height="32" rx="12" fill="#4a3350" opacity="0.8"/><rect x="822" y="268" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="822" y="316" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="822" y="364" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="822" y="412" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="869" y="172" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="869" y="220" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="869" y="268" width="26" height="32" rx="12" fill="#4a3350" opacity="0.8"/><rect x="869" y="316" width="26" height="32" rx="12" fill="#4a3350" opacity="0.8"/><rect x="869" y="364" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/><rect x="869" y="412" width="26" height="32" rx="12" fill="#F9D58A" opacity="1"/></g></svg>
+  <div class="wrap hero-inner">
+    <a class="back" href="#home">← Cover</a>
+    <p class="label eyebrow">Book Club · Vocabulary</p>
+    <h1>Peck &amp; Peck</h1>
+    <p class="by">a novel by Bonnie&nbsp;Garmus</p>
+    <div class="chips"><span>Words you saved</span><span>10 words and phrases</span><span>6 speaking challenges</span></div>
+  </div>
+</header>
+
+<nav class="agenda" aria-label="Vocabulary sections"><div class="agenda-scroll wrap"><ol><li><a href="#vc-words" data-s="vc-words"><span class="n">1</span>Words</a></li><li><a href="#vc-lab" data-s="vc-lab"><span class="n">2</span>Challenges</a></li></ol></div></nav>
+
+<main class="wrap">
+<section class="step" id="vc-words">
+  <div class="sec-head"><span class="badge">Words</span><h2>Your vocabulary</h2></div>
+  <p class="intro">These are the words and phrases you saved while reading. Tap a card for the meaning and an&nbsp;example.</p>
+  <div class="words w5">
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">to and fro</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">moving in one direction and then back again, many&nbsp;times</span><span class="ex">Chapter 21 · Example: He walked to and fro outside the&nbsp;door.</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">Figures.</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a short answer that means “That is not a&nbsp;surprise”</span><span class="ex">Chapter 29 · Example: He forgot his keys again.&nbsp;“Figures.”</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">a dive bar</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a cheap, simple bar that is often old and a bit&nbsp;dirty</span><span class="ex">Chapter 41 · Example: They ended the night at a dive&nbsp;bar.</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">trite</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">not original; so common that it has lost its&nbsp;power</span><span class="ex">Chapter 41 · In the book: “not only painfully unimaginative but&nbsp;obvious”</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">whatnot</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">and other similar things&nbsp;(informal)</span><span class="ex">Chapter 44 · In the book: “For all your Ph.D.s and whatnot, you’re a bunch of world-class&nbsp;idiots.”</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">peccadillo</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a small fault that is not&nbsp;serious</span><span class="ex">Chapter 46 · In the book: “Everyone’s got their&nbsp;peccadilloes.”</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">blurter</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">a person who says what they think without&nbsp;waiting</span><span class="ex">Chapter 46 · In the book: “You’re a blurter, you know&nbsp;that.”</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">ruthlessly</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">in a way that shows no kindness or&nbsp;pity</span><span class="ex">Chapter 53 · Example: The editor cut the poem&nbsp;ruthlessly.</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">play your cards close to your chest</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">to keep your plans or feelings&nbsp;secret</span><span class="ex">Chapter 57 · In the book: “You play your cards pretty close to your&nbsp;chest.”</span></span></button>
+    <button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">split hairs</span><span class="hint">tap for meaning</span></span><span class="back" hidden><span class="def">to argue about very small&nbsp;differences</span><span class="ex">Chapter 74 · In the book: “But let’s not split&nbsp;hairs.”</span></span></button>
+  </div>
+</section>
+<section class="step" id="vc-lab">
+  <div class="sec-head"><span class="badge">Challenges</span><h2>Vocabulary challenges</h2></div>
+  <p class="intro">Open a card for the steps. Choose the ones you&nbsp;like.</p>
+  <div class="quotes">
+    <article class="card quote">
+      <blockquote>Two truths and a&nbsp;lie</blockquote>
+      <p class="ctx">Words: to and fro · a dive bar ·&nbsp;whatnot</p>
+      <div class="reveal" hidden>Each person writes three sentences about last weekend: two true and one false. Use one saved expression in each sentence. The other person guesses the lie, then asks one follow-up question.</div>
+      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
+    </article>
+    <article class="card quote">
+      <blockquote>Trite or&nbsp;fresh?</blockquote>
+      <p class="ctx">Word:&nbsp;trite</p>
+      <div class="reveal" hidden>The teacher reads four famous phrases, like “Time heals all wounds.” Vote: trite or fresh? Then each person says one fresh line about the same idea. Which one would a poetry editor keep?</div>
+      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
+    </article>
+    <article class="card quote">
+      <blockquote>Poker&nbsp;face</blockquote>
+      <p class="ctx">Phrase: play your cards close to your&nbsp;chest</p>
+      <div class="reveal" hidden>One person secretly chooses a number from 1 to 20. The other asks five yes-or-no questions. The first person tries not to give anything away. Then talk about which character in the book plays their cards close to the chest.</div>
+      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
+    </article>
+    <article class="card quote">
+      <blockquote>That&nbsp;figures!</blockquote>
+      <p class="ctx">Phrase:&nbsp;Figures.</p>
+      <div class="reveal" hidden>The teacher says something that is not really a surprise, like “The bus was late again.” Answer with “Figures.” and add one reason why. Then switch roles and invent three of your own.</div>
+      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
+    </article>
+    <article class="card quote">
+      <blockquote>Ruthless or splitting&nbsp;hairs?</blockquote>
+      <p class="ctx">Words: ruthlessly · split&nbsp;hairs</p>
+      <div class="reveal" hidden>Read three situations: a boss cuts a team to save money, a friend corrects your grammar, a judge refuses to accept a small mistake. For each one, decide: ruthless, or splitting hairs? Defend your choice.</div>
+      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
+    </article>
+    <article class="card quote">
+      <blockquote>Peccadillo or a big&nbsp;problem?</blockquote>
+      <p class="ctx">Words: peccadillo ·&nbsp;blurter</p>
+      <div class="reveal" hidden>Rank six habits from the smallest peccadillo to the biggest problem: being late, saying everything you think, forgetting a birthday, telling white lies, borrowing without asking, gossiping. Where do you draw the line? Are you a blurter?</div>
+      <div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Open the challenge</button><button class="btn ghost small an" type="button">Add to notes</button></div>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="wrap">Based on the club’s reading highlights from Vocabulary of Peck &amp; Peck by Bonnie Garmus.</footer>
+</div><!-- /vocabulary -->
 
 
 
@@ -2428,7 +2447,7 @@ body.notes-open .fab{display:none}
   function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v);}catch(e){return null}}
 
   /* stars */
-  ["stars2","stars3","stars4","stars5","stars6","stars7","stars8","stars9"].forEach(function(id){
+  ["stars2","stars3","stars4","stars5","stars6","stars7","stars8","stars9","stars10"].forEach(function(id){
     var g=document.getElementById(id), seed=7, ns="http://www.w3.org/2000/svg";
     function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
     for(var i=0;i<90;i++){
@@ -2605,17 +2624,22 @@ body.notes-open .fab{display:none}
   /* ---- chapters and router ---- */
   var ch1=initCh($("#ch1"),"c1-","peck-ch1-notes-v1",'<h3>Final thoughts on Peck &amp; Peck</h3><ul><li>Which chapter did you enjoy most so far, and why?</li><li>What do you think Peck &amp; Peck really is?</li><li>What will Batter do after graduation?</li></ul>'), ch2=initCh($("#ch2"),"c2-","peck-ch2-notes-v1",'<h3>Predictions for the next session</h3><ul><li>Will Batter stay at Peck &amp; Peck, or quit?</li><li>What will Batter do about Declonius’s secret?</li><li>Will Batter ever be promoted?</li></ul>'), ch3=initCh($("#ch3"),"c3-","peck-ch3-notes-v1",'<h3>Predictions for the next session</h3><ul><li>Will Batter go to meet Declonius on Friday?</li><li>Will Salton find out about Declonius, or about Batter’s secret copies?</li><li>Will Batter really become an editor?</li></ul>'), ch4=initCh($("#ch4"),"c4-","peck-ch4-notes-v1",'<h3>Predictions for the next session</h3><ul><li>Will Batter quit, or will he stay?</li><li>Will Batter get the poems back from Declonius?</li><li>Will Batter see Wren again?</li></ul>'), ch5=initCh($("#ch5"),"c5-","peck-ch5-notes-v1",'<h3>Predictions for the next session</h3><ul><li>Will Batter keep Xing Xing’s secrets, or will Salton find out what they said?</li><li>What will Batter do now that Salton is counting on him?</li><li>Will Batter still be able to fill twenty-four pages?</li></ul>'), ch6=initCh($("#ch6"),"c6-","peck-ch6-notes-v1",'<h3>Final thoughts</h3><ul><li>Which character would you like to meet, and what would you ask?</li><li>Which line from the book will you keep, and why?</li><li>What did you like most about our six sessions?</li></ul>'), chs=[ch1,ch2,ch3,ch4,ch5,ch6], plotEl=$("#plot");
   var TITLES=[ "Peck and Peck - Chapters 1-14 slides and notes","Peck and Peck - Chapters 15-30 slides and notes","Peck and Peck - Chapters 31-34 slides and notes","Peck and Peck - Chapters 35-45 slides and notes","Peck and Peck - Chapters 46-56 slides and notes","Peck and Peck - Chapters 57-84 slides and notes" ], origTitle=document.title;
-  var homeEl=$("#home"), first=true, curKey="home";
+  var vocEl=$("#vocabulary"), homeEl=$("#home"), first=true, curKey="home";
   window.addEventListener("beforeprint",function(){
     origTitle=document.title;
     if(!homeEl.hidden){buildWall();document.title="Peck and Peck - post-it mural";return}
     chs.forEach(function(c,i){if(!c.root.hidden)c.prep(TITLES[i])});
   });
   window.addEventListener("afterprint",function(){document.title=origTitle});
+  (function(){var v=vocEl;
+    Array.prototype.forEach.call(v.querySelectorAll(".flip"),function(f){f.addEventListener("click",function(){var on=f.getAttribute("aria-pressed")!=="true";f.setAttribute("aria-pressed",on?"true":"false");f.querySelector(".front").hidden=on;f.querySelector(".back").hidden=!on})});
+    Array.prototype.forEach.call(v.querySelectorAll(".rv"),function(b){b.addEventListener("click",function(){var r=b.closest(".quote").querySelector(".reveal");var on=r.hidden;r.hidden=!on;b.textContent=on?"Hide":"Open the challenge";b.setAttribute("aria-expanded",on?"true":"false")})});
+    Array.prototype.forEach.call(v.querySelectorAll(".an"),function(b){b.remove()});
+  })();
   function route(){
     var h=location.hash, toHome=(h===""||h==="#"||h==="#home");
-    var key=toHome?"home":((h.indexOf("#plot")===0||h.indexOf("#pl-")===0)?"plot":(h.indexOf("#chapter6")===0||h.indexOf("#c6-")===0)?"ch6":(h.indexOf("#chapter5")===0||h.indexOf("#c5-")===0)?"ch5":(h.indexOf("#chapter4")===0||h.indexOf("#c4-")===0)?"ch4":(h.indexOf("#chapter3")===0||h.indexOf("#c3-")===0)?"ch3":(h.indexOf("#chapter2")===0||h.indexOf("#c2-")===0)?"ch2":"ch1");
-    homeEl.hidden=key!=="home";plotEl.hidden=key!=="plot";chs.forEach(function(c,i){c.root.hidden=key!=="ch"+(i+1)});
+    var key=toHome?"home":(h.indexOf("#vocabulary")===0||h.indexOf("#vc-")===0)?"vocab":((h.indexOf("#plot")===0||h.indexOf("#pl-")===0)?"plot":(h.indexOf("#chapter6")===0||h.indexOf("#c6-")===0)?"ch6":(h.indexOf("#chapter5")===0||h.indexOf("#c5-")===0)?"ch5":(h.indexOf("#chapter4")===0||h.indexOf("#c4-")===0)?"ch4":(h.indexOf("#chapter3")===0||h.indexOf("#c3-")===0)?"ch3":(h.indexOf("#chapter2")===0||h.indexOf("#c2-")===0)?"ch2":"ch1");
+    homeEl.hidden=key!=="home";plotEl.hidden=key!=="plot";vocEl.hidden=key!=="vocab";chs.forEach(function(c,i){c.root.hidden=key!=="ch"+(i+1)});
     if(key!==curKey){chs.forEach(function(c){c.setOpen(false)})}
     if(key==="home"){layoutPits()}
     if(first||key!==curKey){window.scrollTo(0,0)}
