@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>American Hagwon · TMC Book Club</title>
+<style>
+:root{--bg:#FAF6EE;--surface:#FFFFFF;--soft:#F3EBDB;--ink:#1E2A44;--muted:#4A5873;--line:#E3D9C6;--indigo:#2B4C7E;--red:#C0412A;--gold:#E7B84B;--jade:#2F7F6F;--rose:#A8456B;--fs:1.19rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.serif,blockquote,.w{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h2{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.15;margin:.2rem 0 .5rem}
+h3{font-size:1.4rem;line-height:1.25;margin:0 0 .4rem}
+p{margin:.4rem 0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--indigo)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--indigo);color:#fff;border:0;border-radius:12px;padding:.65rem 1.1rem;font-weight:700;text-decoration:none}
+.btn:hover{background:#223d66}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.small{padding:.35rem .8rem}
+.label{display:inline-block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-size:var(--fs)}
+.tip{color:var(--muted);margin:.2rem 0 .9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;box-shadow:0 2px 0 rgba(30,42,68,.04)}
+
+/* ---------- COVER ---------- */
+#home{min-height:100vh;background:linear-gradient(180deg,#E6F0F6 0%,#FBF3E1 55%,#F4E3C2 100%);position:relative;overflow:hidden}
+#home .inner{max-width:1180px;margin:0 auto;padding:36px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:100vh}
+.back{display:inline-flex;gap:.5rem;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:.35rem 1rem;font-weight:700}
+.eyebrow{display:block;margin:1.6rem 0 .2rem}
+h1.title{font-size:clamp(3rem,8vw,5.4rem);line-height:.98;margin:0;color:var(--indigo)}
+.by{font-size:1.35rem;color:var(--muted);margin:.8rem 0 1.6rem}
+.menu{display:grid;gap:14px;max-width:440px}
+.big{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;background:#fff;color:var(--ink);border-radius:16px;padding:1rem 1.3rem;font-weight:800;font-size:1.3rem;box-shadow:0 6px 0 rgba(43,76,126,.14),0 10px 24px rgba(30,42,68,.12);border:0;text-align:left;width:100%}
+.big:hover{transform:translateY(-2px)}
+.big small{display:block;font-weight:500;font-size:var(--fs);color:var(--muted)}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:440px;margin-top:14px}
+.shortcuts .big{font-size:1.2rem;padding:.9rem 1.1rem}
+.big.cx{background:#F9E1DA}.big.vx{background:#E1EEE9}
+.art{width:100%;height:auto;display:block}
+
+/* ---------- SESSION ---------- */
+#session1,#characters{display:none}
+.top{background:linear-gradient(180deg,#E6F0F6,#FBF3E1);border-bottom:1px solid var(--line);padding:26px 0 30px}
+.top h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.02;margin:.5rem 0 .6rem;color:var(--indigo)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:.8rem}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:.3rem 1rem;font-weight:700}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;padding:.4rem .9rem;border-radius:99px}
+.nav a b{font-family:Georgia,serif;color:var(--red);margin-right:.35rem}
+.nav a.on,.nav a:hover{background:var(--soft);color:var(--ink)}
+.step{padding:46px 0 14px}
+.sec-head{margin-bottom:.8rem}
+#c1-wrap{min-height:70vh}
+.badge{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:.15rem 1rem;font-weight:800;letter-spacing:.04em}
+.intro{max-width:70ch;color:var(--muted)}
+
+/* warm-up */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:.8rem}
+.pick .card{transition:.2s}
+.pick .card.hot{outline:4px solid var(--gold);background:#FFF8E1;transform:translateY(-4px)}
+.pick-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+
+/* story */
+.sixty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:.8rem 0 1.2rem}
+.sixty .lead{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--indigo);margin-bottom:.3rem}
+mark.k{background:#FBE7A6;color:inherit;padding:0 .2rem;border-radius:4px}
+.journey{display:grid;grid-template-columns:7fr 3fr 6fr 2fr;gap:8px;margin:.6rem 0 1.6rem}
+.jb{border-radius:12px;padding:.7rem .8rem;color:#fff;min-width:0}
+.jb b{display:block;font-family:Georgia,serif;font-size:1.25rem;line-height:1.15}
+.jb span{display:block;font-size:var(--fs);line-height:1.3}
+.jb:nth-child(1){background:#2B4C7E}.jb:nth-child(2){background:#C0412A}.jb:nth-child(3){background:#2F7F6F}.jb:nth-child(4){background:#7A4FA3}
+.chap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.chap h3 .no{display:inline-block;background:var(--soft);border-radius:8px;padding:0 .6rem;margin-right:.5rem;color:var(--red);font-family:system-ui;font-weight:800}
+.chap ul{margin:.4rem 0 0;padding-left:1.2rem}.chap li{margin:.35rem 0}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.soon .card{background:repeating-linear-gradient(135deg,#fff,#fff 12px,#F7F1E4 12px,#F7F1E4 24px);border-style:dashed;text-align:center;color:var(--muted)}
+.soon b{font-family:Georgia,serif;font-size:1.35rem;color:var(--ink);display:block}
+.favors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:.6rem}
+.fav .who{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-weight:800}
+.fav .who i{font-style:normal;color:var(--red);font-size:1.5rem}
+.fav .for{margin:.4rem 0 .7rem}
+.fav .reveal{background:#FFF8E1;border-radius:12px;padding:.7rem .9rem;margin-top:.7rem}
+
+/* map */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}
+.legend span{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:99px;padding:.25rem .9rem;font-weight:700}
+.legend i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.mapwrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px}
+.mapscroll{overflow-x:auto}
+svg.map{display:block;width:100%;min-width:1040px;height:auto}
+svg.map .nd{cursor:pointer;transition:opacity .2s}
+svg.map .nd:focus{outline:none}
+svg.map .nd.sel rect,svg.map .nd.sel circle{stroke-width:5}
+svg.map .dim{opacity:.18}
+svg.map .ed{transition:opacity .2s}
+svg.map text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:20px}
+svg.map .nm{font-family:Georgia,serif;font-weight:700;font-size:21px}
+.detail{margin-top:18px;min-height:140px}
+.detail h3{margin-bottom:.1rem}
+.detail ul{margin:.6rem 0 0;padding-left:1.2rem}.detail li{margin:.3rem 0}
+.detail .links{margin-top:.7rem;font-weight:700;color:var(--muted)}
+/* people */
+.chipbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:.4rem 0 1.2rem}
+.fchip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.45rem .5rem;font-weight:800;text-align:center}
+.fchip.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.fam h3{font-size:1.25rem}
+.row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:.6rem 0}
+.node{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:.3rem .8rem;font-weight:700;text-align:center}
+.node.me{background:#F9E1DA;border-color:var(--red)}
+.link{color:var(--muted);font-weight:700}
+.node small{font-size:var(--fs);font-weight:500;color:var(--muted)}
+.vline{height:20px;width:2px;background:var(--line);margin:0 auto}
+.group{margin-top:22px}
+.group>h3{display:flex;align-items:center;gap:.6rem}
+.group>h3 i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.person .top2{display:flex;gap:.8rem;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;flex:none;color:#fff;font:700 1.5rem Georgia,serif;display:grid;place-items:center}
+.role{margin:0;color:var(--muted);line-height:1.3}
+.person ul{margin:.6rem 0 0;padding-left:1.2rem}.person li{margin:.3rem 0}
+
+/* words */
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.words.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flip{min-height:170px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;text-align:left;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 0 rgba(30,42,68,.04)}
+.flip:hover{background:#FFFBF0}
+.flip .w{font-size:1.7rem;color:var(--indigo)}
+.flip .front{display:block}.flip .back{display:block}.flip .fh{display:block;color:var(--muted);margin-top:.3rem}
+.flip .def{display:block;font-weight:700}
+.flip .ex{display:block;margin-top:.5rem;color:var(--muted);font-style:italic}
+.flip.korean .w{color:var(--red)}
+.sub-h{margin:34px 0 8px}
+.taboos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.taboo .tw{font:1.7rem Georgia,serif;color:var(--indigo);min-height:2.4rem}
+.taboo .ban{margin:.4rem 0 .8rem;color:var(--muted)}
+.taboo .ban b{color:var(--red)}
+.chal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.quote blockquote{margin:0 0 .4rem;font-size:1.35rem;line-height:1.35}
+.quote blockquote:before{content:"“";display:block;font-size:3rem;line-height:.6;color:var(--red)}
+.ctx{color:var(--muted);margin:.2rem 0 .7rem}
+.reveal{background:#FFF8E1;border-radius:12px;padding:.7rem .9rem;margin:.6rem 0}
+.qactions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* discuss */
+.progress{display:flex;align-items:center;gap:14px;margin:.4rem 0 1rem;font-weight:800}
+.progress .bar{flex:1;height:12px;background:var(--soft);border-radius:99px;overflow:hidden;max-width:420px}
+.progress .bar i{display:block;height:100%;width:0;background:var(--jade);transition:.3s}
+.round{margin-top:20px}
+.round h3 small{font:500 var(--fs) system-ui;color:var(--muted);margin-left:.5rem}
+.q{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin:12px 0}
+.q.done{background:#F1F8F5;border-color:#B9D9CE}
+.qn{width:42px;height:42px;border-radius:50%;background:var(--indigo);color:#fff;font:700 1.25rem Georgia,serif;display:grid;place-items:center}
+.qt{font-size:1.3rem;line-height:1.4;font-family:Georgia,serif}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:.7rem}
+.chk{display:inline-flex;align-items:center;gap:.5rem;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--jade)}
+.hint{background:#FFF8E1;border-radius:12px;padding:.6rem .9rem;margin-top:.6rem}
+.debates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:.6rem}
+.deb .st{font:1.35rem/1.35 Georgia,serif;margin-bottom:.8rem}
+.votes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vote{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.45rem .4rem;font-weight:800}
+.vote.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:.6rem}
+.scene .roles{display:grid;gap:8px;margin-top:.7rem}
+.scene .roles p{background:#F1F5FB;border-radius:12px;padding:.6rem .8rem;margin:0}
+.scene .roles b{color:var(--indigo)}
+.game{margin-top:28px}
+.gsteps{display:flex;gap:8px;margin:.6rem 0}
+.gsteps span{padding:.2rem .9rem;border-radius:99px;background:var(--soft);font-weight:700}
+.gsteps span.on{background:var(--indigo);color:#fff}
+.gscore{font-weight:800;margin-left:auto}
+.ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gq{padding:.8rem 0;border-top:1px solid var(--line)}
+.gt{font-weight:800;margin:0 0 .5rem}
+.tfrow{display:grid;gap:8px;max-width:760px}
+.tf{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.55rem .9rem;text-align:left;font-weight:600}
+.tf:hover{background:var(--soft)}
+.tf.ok{background:#DDF1E8;border-color:var(--jade)}
+.tf.no{background:#FBE0DB;border-color:var(--red)}
+.fb{margin-top:.6rem;background:#F1F5FB;border-radius:12px;padding:.6rem .9rem}
+.gfinal .bigscore{font:3.2rem Georgia,serif;color:var(--indigo)}
+
+/* wrap-up */
+.wrapgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wrapgrid ul{padding-left:1.2rem}
+.locked{background:repeating-linear-gradient(135deg,#fff,#fff 12px,#F7F1E4 12px,#F7F1E4 24px);border-style:dashed}
+footer.foot{margin-top:50px;border-top:1px solid var(--line);padding:26px 0 120px;color:var(--muted);text-align:center}
+
+/* notes */
+#notesFab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--red);color:#fff;border:0;border-radius:99px;padding:.7rem 1.3rem;font-weight:800;box-shadow:0 8px 24px rgba(30,42,68,.28)}
+#notes{position:fixed;z-index:50;right:18px;bottom:18px;width:min(460px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));min-width:320px;min-height:320px;max-width:96vw;max-height:96vh;display:flex;flex-direction:column;background:#FFFEF9;border:1px solid #D9CBA9;border-radius:16px;box-shadow:0 18px 48px rgba(30,42,68,.35);resize:both;overflow:hidden}
+#notesHead{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;background:#F3E7C6;cursor:move;font-weight:800;user-select:none;touch-action:none}
+#notesHead .hint2{font-weight:500;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:.5rem .7rem;border-bottom:1px solid var(--line);background:#fff}
+.tools button{background:#fff;border:1px solid var(--line);border-radius:8px;min-width:38px;height:38px;font-weight:800}
+.tools .sw{width:38px;padding:0}
+.tools .sep{width:1px;background:var(--line);margin:0 4px}
+#editor{flex:1;overflow:auto;padding:0 1rem;font:1.3rem/2.1rem Georgia,serif;outline:none;background-image:repeating-linear-gradient(transparent,transparent calc(2.1rem - 1px),#DCE5F0 calc(2.1rem - 1px),#DCE5F0 2.1rem);background-attachment:local;color:#1E2A44}
+#editor div{margin:0}
+.nfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:.5rem .7rem;border-top:1px solid var(--line);background:#fff}
+.nfoot .sv{color:var(--muted);margin-right:auto}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.5rem 1.1rem;border-radius:99px;z-index:70;font-weight:700}
+#printNotes{display:none}
+@media print{
+  body>*:not(#printNotes){display:none!important}
+  #printNotes{display:block;font-family:Georgia,serif;color:#000}
+  #printNotes .pbar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2B4C7E;padding-bottom:6px;margin-bottom:12px;font:700 14pt system-ui}
+  #printNotes .pbody{font-size:15pt;line-height:1.7}
+}
+
+@media (max-width:1000px){
+  #home .inner{grid-template-columns:1fr;min-height:0}
+  .words{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people,.quotes,.favors,.debates,.scenes,.taboos,.sixty,.pick{grid-template-columns:1fr}
+  .chap-grid,.tree,.wrapgrid,.chal{grid-template-columns:1fr}
+  .soon{grid-template-columns:1fr}
+  .words.six{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chipbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .words,.words.six{grid-template-columns:1fr}
+  .journey{grid-template-columns:1fr 1fr}
+  .shortcuts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div id="home">
+  <div class="inner">
+    <div>
+      <a class="back" href="index.html">← All our books</a>
+      <p class="eyebrow label">Book club</p>
+      <h1 class="title">American Hagwon</h1>
+      <p class="by serif">a novel by Min Jin Lee</p>
+      <div class="menu">
+        <a class="big" href="#session1">Session 1 · Chapters 1–7 <span>→</span></a>
+        <a class="big cx" href="#characters">Characters <small>a map of who is who</small></a>
+      </div>
+    </div>
+    <div><svg class="art" viewBox="0 0 560 460" role="img" aria-label="A street of tutoring academies at dusk">
+<rect x="0" y="388" width="560" height="10" rx="5" fill="#C9B88F"/>
+<g>
+<rect x="30" y="150" width="130" height="240" rx="6" fill="#2B4C7E"/>
+<rect x="22" y="132" width="146" height="34" rx="6" fill="#C0412A"/><text x="95" y="157" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#fff">ENGLISH</text>
+<g fill="#FFEFC2"><rect x="48" y="190" width="30" height="36" rx="4"/><rect x="112" y="190" width="30" height="36" rx="4"/><rect x="48" y="246" width="30" height="36" rx="4"/><rect x="112" y="246" width="30" height="36" rx="4"/><rect x="48" y="302" width="30" height="36" rx="4"/></g>
+<rect x="112" y="302" width="30" height="36" rx="4" fill="#9DB3D1"/>
+</g>
+<g>
+<rect x="185" y="90" width="150" height="300" rx="6" fill="#2F7F6F"/>
+<rect x="177" y="70" width="166" height="36" rx="6" fill="#E7B84B"/><text x="260" y="97" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#1E2A44">MATH</text>
+<g fill="#FFEFC2"><rect x="205" y="130" width="34" height="38" rx="4"/><rect x="281" y="130" width="34" height="38" rx="4"/><rect x="205" y="190" width="34" height="38" rx="4"/><rect x="281" y="190" width="34" height="38" rx="4"/><rect x="205" y="250" width="34" height="38" rx="4"/><rect x="281" y="250" width="34" height="38" rx="4"/><rect x="205" y="310" width="34" height="38" rx="4"/></g>
+<rect x="281" y="310" width="34" height="38" rx="4" fill="#A9D3C8"/>
+</g>
+<g>
+<rect x="360" y="170" width="150" height="220" rx="6" fill="#7A4FA3"/>
+<rect x="352" y="150" width="166" height="34" rx="6" fill="#fff"/><text x="435" y="175" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#7A4FA3">SCIENCE</text>
+<g fill="#FFEFC2"><rect x="380" y="208" width="30" height="36" rx="4"/><rect x="460" y="208" width="30" height="36" rx="4"/><rect x="380" y="266" width="30" height="36" rx="4"/><rect x="460" y="266" width="30" height="36" rx="4"/></g>
+<rect x="380" y="322" width="30" height="56" rx="4" fill="#E9DDF3"/><rect x="460" y="322" width="30" height="56" rx="4" fill="#E9DDF3"/>
+</g>
+<g transform="translate(300 330)"><circle cx="0" cy="-26" r="14" fill="#F2C9A5"/><path d="M-6 -39 q6 -12 14 0 q-8 -4 -14 0z" fill="#1E2A44"/><rect x="-14" y="-12" width="28" height="42" rx="10" fill="#C0412A"/><rect x="-20" y="-8" width="10" height="26" rx="5" fill="#E7B84B"/></g>
+<g fill="#fff" opacity=".9"><circle cx="70" cy="60" r="3"/><circle cx="440" cy="60" r="3"/><circle cx="520" cy="110" r="2"/></g>
+</svg></div>
+  </div>
+</div>
+
+<!-- ===================== CHARACTERS ===================== -->
+<div id="characters">
+<header class="top"><div class="wrap">
+  <a class="back" href="#home">← Cover</a>
+  <p class="eyebrow label" style="margin-top:1rem">Book club · Chapters 1–7</p>
+  <h1>Who is who</h1>
+  <p class="intro serif" style="font-size:1.4rem">Tap a person to see who they are and who they are connected&nbsp;to.</p>
+  <div class="legend"><span><i style="background:#C0412A"></i>The Kohs</span><span><i style="background:#A8456B"></i>Helen’s family</span><span><i style="background:#2B4C7E"></i>School</span><span><i style="background:#2F7F6F"></i>John’s work</span><span><i style="background:#7A4FA3"></i>Church and money</span></div>
+</div></header>
+<main class="wrap">
+<section class="step" style="padding-top:26px" id="ch-map">
+  <div class="mapwrap"><div class="mapscroll"><svg class="map" viewBox="0 90 1130 870" role="group" aria-label="Map of the characters"><g class="ed" data-a="mido" data-b="helen"><path d="M540,330 L150,150" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="298" y="224" width="94" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="345" y="247" text-anchor="middle" fill="#1E2A44">mother</text></g><g class="ed" data-a="mido" data-b="john"><path d="M540,330 L150,330" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="298" y="314" width="94" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="345" y="337" text-anchor="middle" fill="#1E2A44">father</text></g><g class="ed" data-a="mido" data-b="bo"><path d="M540,330 L150,510" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="287" y="404" width="116" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="345" y="427" text-anchor="middle" fill="#1E2A44">brothers</text></g><g class="ed" data-a="mido" data-b="yun"><path d="M540,330 L930,260" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="688" y="279" width="94" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="735" y="302" text-anchor="middle" fill="#1E2A44">friend</text></g><g class="ed" data-a="mido" data-b="na"><path d="M540,330 L930,520" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="683" y="409" width="105" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="735" y="432" text-anchor="middle" fill="#1E2A44">teacher</text></g><g class="ed" data-a="yun" data-b="eagle"><path d="M930,260 L930,390" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="861" y="309" width="138" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="930" y="332" text-anchor="middle" fill="#1E2A44">studies at</text></g><g class="ed" data-a="nari" data-b="yun"><path d="M930,130 L930,260" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="878" y="179" width="105" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="930" y="202" text-anchor="middle" fill="#1E2A44">parents</text></g><g class="ed" data-a="helen" data-b="sonya"><path d="M25,150 L10,150 L10,650 L25,650" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="-2" y="384" width="105" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="50" y="407" text-anchor="middle" fill="#1E2A44">sisters</text></g><g class="ed" data-a="john" data-b="shin"><path d="M275,330 L300,330 L300,650 L315,650" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="204" y="574" width="193" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="300" y="597" text-anchor="middle" fill="#1E2A44">boss and friend</text></g><g class="ed" data-a="shin" data-b="danbi"><path d="M440,650 L810,650" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="567" y="634" width="116" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="625" y="657" text-anchor="middle" fill="#1E2A44">close to</text></g><g class="ed" data-a="shin" data-b="mary"><path d="M440,650 L440,770" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="404" y="694" width="72" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="440" y="717" text-anchor="middle" fill="#1E2A44">wife</text></g><g class="ed" data-a="sonya" data-b="yong"><path d="M150,650 L150,770" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="98" y="694" width="105" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="150" y="717" text-anchor="middle" fill="#1E2A44">married</text></g><g class="ed" data-a="yong" data-b="sons"><path d="M150,770 L150,890" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="114" y="814" width="72" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="150" y="837" text-anchor="middle" fill="#1E2A44">sons</text></g><g class="ed" data-a="yong" data-b="mun"><path d="M275,770 L300,770 L300,890 L315,890" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="231" y="816" width="138" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="300" y="839" text-anchor="middle" fill="#1E2A44">adopted by</text></g><g class="ed" data-a="mun" data-b="kim"><path d="M565,890 L930,890 L930,806" fill="none" stroke="#9AA7BD" stroke-width="3"/><rect x="616" y="874" width="248" height="32" rx="16" fill="#fff" stroke="#C9D2E2"/><text x="740" y="897" text-anchor="middle" fill="#1E2A44">arranged the wedding</text></g><g class="nd" data-id="mido" tabindex="0" role="button" aria-label="Mido Koh"><circle cx="540" cy="330" r="72" fill="#C0412A" stroke="#8E2B1A" stroke-width="3"/><text x="540" y="328" text-anchor="middle" class="nm" fill="#fff">Mido</text><text x="540" y="354" text-anchor="middle" fill="#fff">13 years old</text></g><g class="nd" data-id="helen" tabindex="0" role="button" aria-label="Helen Koh"><rect x="25" y="114" width="250" height="72" rx="14" fill="#F9E1DA" stroke="#C0412A" stroke-width="3"/><text x="150" y="145" text-anchor="middle" class="nm" fill="#1E2A44">Helen Koh</text><text x="150" y="172" text-anchor="middle" fill="#4A5873">Mido’s mother</text></g><g class="nd" data-id="john" tabindex="0" role="button" aria-label="John Koh"><rect x="25" y="294" width="250" height="72" rx="14" fill="#F9E1DA" stroke="#C0412A" stroke-width="3"/><text x="150" y="325" text-anchor="middle" class="nm" fill="#1E2A44">John Koh</text><text x="150" y="352" text-anchor="middle" fill="#4A5873">Mido’s father</text></g><g class="nd" data-id="bo" tabindex="0" role="button" aria-label="Bo and DH"><rect x="25" y="474" width="250" height="72" rx="14" fill="#F9E1DA" stroke="#C0412A" stroke-width="3"/><text x="150" y="505" text-anchor="middle" class="nm" fill="#1E2A44">Bo and DH</text><text x="150" y="532" text-anchor="middle" fill="#4A5873">Mido’s brothers</text></g><g class="nd" data-id="yun" tabindex="0" role="button" aria-label="Yun Kim"><rect x="805" y="224" width="250" height="72" rx="14" fill="#E1EAF6" stroke="#2B4C7E" stroke-width="3"/><text x="930" y="255" text-anchor="middle" class="nm" fill="#1E2A44">Yun Kim</text><text x="930" y="282" text-anchor="middle" fill="#4A5873">Classroom president</text></g><g class="nd" data-id="eagle" tabindex="0" role="button" aria-label="Eagle Academy"><rect x="805" y="354" width="250" height="72" rx="14" fill="#E1EAF6" stroke="#2B4C7E" stroke-width="3"/><text x="930" y="385" text-anchor="middle" class="nm" fill="#1E2A44">Eagle Academy</text><text x="930" y="412" text-anchor="middle" fill="#4A5873">American-run hagwon</text></g><g class="nd" data-id="na" tabindex="0" role="button" aria-label="Mr. Na"><rect x="805" y="484" width="250" height="72" rx="14" fill="#E1EAF6" stroke="#2B4C7E" stroke-width="3"/><text x="930" y="515" text-anchor="middle" class="nm" fill="#1E2A44">Mr. Na</text><text x="930" y="542" text-anchor="middle" fill="#4A5873">Math teacher</text></g><g class="nd" data-id="nari" tabindex="0" role="button" aria-label="Nari and Joonho"><rect x="805" y="94" width="250" height="72" rx="14" fill="#E1EAF6" stroke="#2B4C7E" stroke-width="3"/><text x="930" y="125" text-anchor="middle" class="nm" fill="#1E2A44">Nari and Joonho</text><text x="930" y="152" text-anchor="middle" fill="#4A5873">Yun’s parents</text></g><g class="nd" data-id="shin" tabindex="0" role="button" aria-label="Taehun Shin"><rect x="315" y="614" width="250" height="72" rx="14" fill="#E1EEE9" stroke="#2F7F6F" stroke-width="3"/><text x="440" y="645" text-anchor="middle" class="nm" fill="#1E2A44">Taehun Shin</text><text x="440" y="672" text-anchor="middle" fill="#4A5873">John’s boss</text></g><g class="nd" data-id="danbi" tabindex="0" role="button" aria-label="Danbi Jung"><rect x="685" y="614" width="250" height="72" rx="14" fill="#E1EEE9" stroke="#2F7F6F" stroke-width="3"/><text x="810" y="645" text-anchor="middle" class="nm" fill="#1E2A44">Danbi Jung</text><text x="810" y="672" text-anchor="middle" fill="#4A5873">New coworker, 24</text></g><g class="nd" data-id="mary" tabindex="0" role="button" aria-label="Mary Shin"><rect x="315" y="734" width="250" height="72" rx="14" fill="#E1EEE9" stroke="#2F7F6F" stroke-width="3"/><text x="440" y="765" text-anchor="middle" class="nm" fill="#1E2A44">Mary Shin</text><text x="440" y="792" text-anchor="middle" fill="#4A5873">Shin’s wife</text></g><g class="nd" data-id="sonya" tabindex="0" role="button" aria-label="Sonya Cho"><rect x="25" y="614" width="250" height="72" rx="14" fill="#F6E0EA" stroke="#A8456B" stroke-width="3"/><text x="150" y="645" text-anchor="middle" class="nm" fill="#1E2A44">Sonya Cho</text><text x="150" y="672" text-anchor="middle" fill="#4A5873">Helen’s older sister</text></g><g class="nd" data-id="yong" tabindex="0" role="button" aria-label="Yong-gil Mun"><rect x="25" y="734" width="250" height="72" rx="14" fill="#F6E0EA" stroke="#A8456B" stroke-width="3"/><text x="150" y="765" text-anchor="middle" class="nm" fill="#1E2A44">Yong-gil Mun</text><text x="150" y="792" text-anchor="middle" fill="#4A5873">Sonya’s husband</text></g><g class="nd" data-id="sons" tabindex="0" role="button" aria-label="Seungman and Jiman"><rect x="25" y="854" width="250" height="72" rx="14" fill="#F6E0EA" stroke="#A8456B" stroke-width="3"/><text x="150" y="885" text-anchor="middle" class="nm" fill="#1E2A44">Seungman and Jiman</text><text x="150" y="912" text-anchor="middle" fill="#4A5873">Mido’s cousins</text></g><g class="nd" data-id="mun" tabindex="0" role="button" aria-label="Chairman Mun"><rect x="315" y="854" width="250" height="72" rx="14" fill="#ECE3F5" stroke="#7A4FA3" stroke-width="3"/><text x="440" y="885" text-anchor="middle" class="nm" fill="#1E2A44">Chairman Mun</text><text x="440" y="912" text-anchor="middle" fill="#4A5873">Sonya’s former boss</text></g><g class="nd" data-id="kim" tabindex="0" role="button" aria-label="Pastor Kim"><rect x="805" y="734" width="250" height="72" rx="14" fill="#ECE3F5" stroke="#7A4FA3" stroke-width="3"/><text x="930" y="765" text-anchor="middle" class="nm" fill="#1E2A44">Pastor Kim</text><text x="930" y="792" text-anchor="middle" fill="#4A5873">Church minister</text></g></svg></div></div>
+  <div class="card detail" id="detail"><p class="tip" style="margin:0">Tap a name on the map. The other people fade, so you can see only the&nbsp;connections.</p></div>
+</section>
+<section class="step" id="ch-cards">
+  <div class="sec-head"><h2>The character cards</h2></div>
+  <p class="intro">The same people in short cards. Pick a group to see&nbsp;it.</p>
+  <div class="chipbar" id="chipbar">
+    <button class="fchip on" data-f="all" type="button">Everyone</button><button class="fchip" data-f="kohs" type="button">The Kohs</button><button class="fchip" data-f="chos" type="button">Helen’s family</button><button class="fchip" data-f="school" type="button">School</button><button class="fchip" data-f="work" type="button">John’s work</button><button class="fchip" data-f="church" type="button">Church</button>
+  </div>
+  <div class="group" data-g="kohs"><h3 class="serif"><i style="background:#C0412A"></i>The Kohs</h3><div class="people"><article class="card person"><div class="top2"><div class="av" style="background:#C0412A">M</div><div><h3>Mido Koh</h3><p class="role">The youngest child, thirteen</p></div></div><ul><li>Quiet, watchful and good at learning by observing</li><li>Has always had trouble making friends</li><li>Wants to be unnoticed</li><li>Is the child her mother worries about the most</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#A8456B">H</div><div><h3>Helen Koh</h3><p class="role">Mido’s mother (Cho Hejin)</p></div></div><ul><li>Runs the family money and works as a sales associate</li><li>Educated and proud, but very nervous with teachers</li><li>Hides an envelope for Mr. Na</li><li>Says, “The Lord provides.”</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#2B4C7E">J</div><div><h3>John Koh</h3><p class="role">Mido’s father</p></div></div><ul><li>A former math major with a steady job</li><li>Prefers problems he can solve on paper</li><li>Goes to bed at ten and avoids drinking at work dinners</li><li>Is loyal to his boss, Shin</li></ul></article></div></div>
+<div class="group" data-g="chos"><h3 class="serif"><i style="background:#A8456B"></i>Helen’s family</h3><div class="people"><article class="card person"><div class="top2"><div class="av" style="background:#7A4FA3">S</div><div><h3>Sonya Cho</h3><p class="role">Helen’s older sister</p></div></div><ul><li>Rich and stylish, an elder at a big church</li><li>Once worked as Chairman Mun’s secretary</li><li>Pushes Helen to “stop setting herself apart”</li><li>Has two sons, Seungman and Jiman</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#2F7F6F">Y</div><div><h3>Yong-gil Mun</h3><p class="role">Sonya’s husband</p></div></div><ul><li>Was adopted by Chairman Mun to run his real estate business</li><li>Also an elder at Kingdom Presbyterian</li><li>Talks politely with John</li><li>Shows how marriage can link money and&nbsp;family</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#B7791F">C</div><div><h3>Chairman Mun</h3><p class="role">Sonya’s former boss</p></div></div><ul><li>A childless real estate businessman</li><li>Chose Sonya to marry his adopted son</li><li>Convinced Pastor Kim to marry the couple</li><li>Likes Sonya’s company more than anyone’s</li></ul></article></div></div>
+<div class="group" data-g="school"><h3 class="serif"><i style="background:#2B4C7E"></i>School and hagwon</h3><div class="people"><article class="card person"><div class="top2"><div class="av" style="background:#555F7D">N</div><div><h3>Mr. Na</h3><p class="role">Homeroom and math teacher</p></div></div><ul><li>Has 46 students in his class</li><li>Hits students’ hands with a “golden ruler”</li><li>Spends almost four hours a day on the train to work</li><li>Visits the Kohs’ home</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#0F8B8D">Y</div><div><h3>Yun Kim</h3><p class="role">Classroom president</p></div></div><ul><li>Sits right behind Mido</li><li>Polite in class and very different in the washroom</li><li>Studies at Eagle Academy</li><li>Quickly adopts Mido as her friend</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#E7B84B">E</div><div><h3>Eagle Academy</h3><p class="role">An American-run hagwon</p></div></div><ul><li>Teachers are called Sean Teacher and Henry Teacher</li><li>Described as gyopo, Koreans raised abroad</li><li>Has a long waitlist and a good English program</li><li>President: Dr. Tom Song</li></ul></article></div></div>
+<div class="group" data-g="work"><h3 class="serif"><i style="background:#2F7F6F"></i>John’s work</h3><div class="people"><article class="card person"><div class="top2"><div class="av" style="background:#6B3A3A">T</div><div><h3>Taehun Shin</h3><p class="role">John’s boss and oldest friend</p></div></div><ul><li>A director at Han River Industrials &amp; Trading</li><li>Called John back from Sydney</li><li>Is fond of the young Danbi and cannot control it</li><li>Never treats John as an equal</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#B7791F">M</div><div><h3>Mary Shin</h3><p class="role">Shin’s wife</p></div></div><ul><li>Was once scouted for a beauty pageant</li><li>Was Helen’s friend in New Jersey</li><li>Has three sons with Shin</li><li>Knows more than she says</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#8A2E2E">D</div><div><h3>Danbi Jung</h3><p class="role">A new, ambitious employee, twenty-four</p></div></div><ul><li>Has “big ideas” and big plans</li><li>Sits beside Shin at the dinner</li><li>Asks Shin to fire Manager Koh</li><li>Shin says she is different from the others</li></ul></article></div></div>
+<div class="group" data-g="church"><h3 class="serif"><i style="background:#7A4FA3"></i>Church</h3><div class="people"><article class="card person"><div class="top2"><div class="av" style="background:#1E2A44">K</div><div><h3>Pastor Kim</h3><p class="role">Minister of Kingdom Presbyterian Church</p></div></div><ul><li>About three thousand people attend his services</li><li>Studied at Princeton and is fully bilingual</li><li>Preaches about ancient child sacrifice</li><li>Is “hard not to like”</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#0F8B8D">N</div><div><h3>Nari</h3><p class="role">Yun’s mother</p></div></div><ul><li>Owns three convenience stores with her husband</li><li>Did not go to college and is younger than the sisters</li><li>Bristles at insults from rich, educated people</li><li>Gives Helen her business card</li></ul></article><article class="card person"><div class="top2"><div class="av" style="background:#555F7D">J</div><div><h3>Joonho</h3><p class="role">Yun’s father</p></div></div><ul><li>Owns three convenience stores with Nari</li><li>Is as sensitive as Nari to rich people’s attitude</li><li>Is mentioned only briefly so far</li><li>Watch for him in the next chapters</li></ul></article></div></div>
+
+</section>
+
+</main>
+</div>
+
+<!-- ===================== SESSION 1 ===================== -->
+<div id="session1">
+<header class="top"><div class="wrap">
+  <a class="back" href="#home">← Cover</a>
+  <p class="eyebrow label" style="margin-top:1rem">Book club · Session 1</p>
+  <h1>American Hagwon</h1>
+  <p class="intro serif" style="font-size:1.4rem">Chapters 1 to 7 · Min Jin Lee</p>
+  <div class="chips"><span class="chip">Seoul, 1992</span><span class="chip">Book I</span><span class="chip">Discussion for Friday</span></div>
+</div></header>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#c1-warmup"><b>1</b>Warm-up</a><a href="#c1-story"><b>2</b>Story</a><a href="#c1-words"><b>3</b>Words</a><a href="#c1-quotes"><b>4</b>Quotes</a><a href="#c1-discuss"><b>5</b>Discuss</a><a href="#c1-wrap"><b>6</b>Wrap-up</a>
+</div></nav>
+<main class="wrap">
+
+<section class="step" id="c1-warmup">
+  <div class="sec-head"><span class="badge">Step 1 · 5 min</span><h2>Warm-up</h2></div>
+  <p class="intro">Chapters 1 to 7 take us to Seoul in 1992. A family comes home, a girl starts a new school and everyone wants something from someone. Start with one easy&nbsp;question.</p>
+  <div class="pick" id="pick"><div class="card"><span class="label">Question A</span><p>Think about a time you moved to a new place or joined a new group. What made you feel welcome, or not welcome?</p></div><div class="card"><span class="label">Question B</span><p>What is the strictest school rule or teacher you remember? How did you feel about it then and now?</p></div><div class="card"><span class="label">Question C</span><p>Is it easy or hard for you to ask someone for a favor? Tell us about a favor that was hard to&nbsp;ask.</p></div></div>
+  <div class="pick-bar"><button class="btn" id="pickBtn" type="button">Pick a question for us</button><span class="tip" style="margin:0">Or choose your own.</span></div>
+</section>
+
+<section class="step" id="c1-story">
+  <div class="sec-head"><span class="badge">Step 2 · 8 min</span><h2>The story so far</h2></div>
+  <p class="intro">Four chapters, one family. Read the quick version, then look at the favors that move the&nbsp;story.</p>
+  <div class="sixty"><div class="card"><b class="lead">The Kohs come home</b>Helen, John and their three children return to <mark class="k">Seoul</mark> after years in New Jersey and Sydney. Thirteen-year-old <mark class="k">Mido</mark> is quiet, watches everything and has trouble making&nbsp;friends.</div><div class="card"><b class="lead">A hard first week</b>Mido’s math teacher, <mark class="k">Mr. Na</mark>, punishes her in front of the class. A confident classmate, <mark class="k">Yun</mark>, takes care of her and talks about a special&nbsp;<mark class="k">hagwon</mark>.</div><div class="card"><b class="lead">Money, work and church</b>Helen gives the teacher an envelope. John’s boss asks him for a strange favor. On Sunday, Helen’s rich sister pushes her to get her children into a top&nbsp;academy.</div></div>
+  <h3 class="serif">The Kohs on the move</h3>
+  <p class="tip">How long did the family live in each place? Mido is thirteen and has already moved house many&nbsp;times.</p>
+  <div class="journey">
+    <div class="jb"><b>New Jersey</b><span>7 years · Paramus</span></div>
+    <div class="jb"><b>Seoul</b><span>3 years</span></div>
+    <div class="jb"><b>Sydney</b><span>almost 6 years</span></div>
+    <div class="jb"><b>Seoul</b><span>back now</span></div>
+  </div>
+  <div class="chap-grid"><article class="card chap"><h3 class="serif"><span class="no">Chapter 1</span>Return</h3><ul><li>The Kohs rent an apartment in Gaepo. Mido has the tiny&nbsp;bedroom.</li><li>In class, Mido makes a math mistake and erases it. Mr. Na calls it cowardice and hits her palms with a&nbsp;ruler.</li><li>Yun takes Mido to the washroom, warns her about the teacher and tells her about Eagle&nbsp;Academy.</li></ul></article><article class="card chap"><h3 class="serif"><span class="no">Chapter 2</span>Envelopes</h3><ul><li>Mr. Na visits the Kohs’ home and says Mido is far&nbsp;behind.</li><li>Helen sees what he really wants. She counts the money from her children’s stashes and hides an envelope in his&nbsp;briefcase.</li><li>John says teachers have to eat, too. The family studies until after&nbsp;midnight.</li></ul></article><article class="card chap"><h3 class="serif"><span class="no">Chapter 3</span>Work</h3><ul><li>Taehun Shin, John’s boss and oldest friend, brought him back to&nbsp;Seoul.</li><li>At a dinner, John sees Shin with a young coworker, Danbi Jung. Shin asks John to push her&nbsp;away.</li><li>Danbi tells Shin to fire “Manager&nbsp;Koh.”</li></ul></article><article class="card chap"><h3 class="serif"><span class="no">Chapter 4</span>Shimcheong</h3><ul><li>The Kohs go to Sonya’s big church in Gangnam. Pastor Kim preaches about sacrificing&nbsp;children.</li><li>At coffee hour, Yun appears and meets Mido’s aunt. Yun’s mother, Nari, is nervous around the rich&nbsp;sisters.</li><li>Sonya tells Helen to get all three children into Eagle Academy, even if she has to borrow&nbsp;money.</li></ul></article></div>
+  <div class="soon"><div class="card"><b>Chapter 5</b>Coming soon</div><div class="card"><b>Chapter 6</b>Coming soon</div><div class="card"><b>Chapter 7</b>Coming soon</div></div>
+
+  <h3 class="serif sub-h">Who owes whom?</h3>
+  <p class="tip">Nearly every scene has a favor in it. Tap a card to think about the&nbsp;deal.</p>
+  <div class="favors"><article class="card fav"><p class="who fwho"><span>Helen</span><i>→</i><span>Mr. Na</span></p><p class="for">An envelope of won, so he will help&nbsp;Mido.</p><button class="btn ghost small rv" type="button" aria-expanded="false">Is it a fair deal?</button><div class="reveal" hidden>Who has the power in this deal? What does each person get, and what do they&nbsp;lose?</div></article><article class="card fav"><p class="who fwho"><span>Shin</span><i>→</i><span>John</span></p><p class="for">“Make up something” so Danbi will&nbsp;leave.</p><button class="btn ghost small rv" type="button" aria-expanded="false">Is it a fair deal?</button><div class="reveal" hidden>John owes his job to his friend. How can he be loyal and still be&nbsp;honest?</div></article><article class="card fav"><p class="who fwho"><span>Sonya</span><i>→</i><span>Helen</span></p><p class="for">Borrow money if you must, but get the children into Eagle&nbsp;Academy.</p><button class="btn ghost small rv" type="button" aria-expanded="false">Is it a fair deal?</button><div class="reveal" hidden>Is Sonya helping her sister or controlling her? How can you&nbsp;tell?</div></article><article class="card fav"><p class="who fwho"><span>Nari</span><i>→</i><span>Helen</span></p><p class="for">An offer to contact the president of Eagle&nbsp;Academy.</p><button class="btn ghost small rv" type="button" aria-expanded="false">Is it a fair deal?</button><div class="reveal" hidden>Nari wants the sisters to like her. What does she hope to get in&nbsp;return?</div></article><article class="card fav"><p class="who fwho"><span>Yun</span><i>→</i><span>Mido</span></p><p class="for">Advice, a seat at lunch and a plan for a new&nbsp;hagwon.</p><button class="btn ghost small rv" type="button" aria-expanded="false">Is it a fair deal?</button><div class="reveal" hidden>This favor has no money in it. Why does Yun enjoy helping, and is that a&nbsp;problem?</div></article><article class="card fav"><p class="who fwho"><span>Mr. Na</span><i>→</i><span>The Kohs</span></p><p class="for">Extra lessons “although it is not easy for&nbsp;me.”</p><button class="btn ghost small rv" type="button" aria-expanded="false">Is it a fair deal?</button><div class="reveal" hidden>Is he asking for payment, or is he only telling the truth about his&nbsp;salary?</div></article></div>
+</section>
+
+<section class="step" id="c1-words">
+  <div class="sec-head"><span class="badge">Step 3 · 10 min</span><h2>Words from the chapters</h2></div>
+  <p class="tip">Tap a card to see the meaning and the line from the&nbsp;story.</p>
+  <div class="words"><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">assimilate</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">to become part of a new group or&nbsp;culture</span><span class="ex">“…help Mido, the new student from Australia,&nbsp;assimilate.”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">formidable</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">impressive, and a little scary, because of skill or&nbsp;strength</span><span class="ex">“A formidable student, Yun&nbsp;Kim”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">gingerly</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">very carefully, so you do not make a mistake or get&nbsp;hurt</span><span class="ex">“approached the chalkboard&nbsp;gingerly”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">perplexed</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">confused and not sure what to&nbsp;do</span><span class="ex">“Perplexed, Mido glanced at&nbsp;him”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">subsidize</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">to pay part of the cost of something for&nbsp;someone</span><span class="ex">“The company subsidized housing and the children’s&nbsp;tuition”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">ingratitude</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">not showing thanks for something&nbsp;good</span><span class="ex">“her ingratitude enraged&nbsp;him”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">reverie</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">a pleasant&nbsp;daydream</span><span class="ex">“leaving him defenseless in his&nbsp;reverie”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">bristle</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">to react with anger because you feel&nbsp;insulted</span><span class="ex">“bristled at even the slightest&nbsp;affronts”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">imposition</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">asking for something that causes trouble for another&nbsp;person</span><span class="ex">“…all right and not an&nbsp;imposition?”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">take to</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">to start to like something or someone and feel&nbsp;comfortable</span><span class="ex">“Helen took to their quiet life in the&nbsp;suburbs.”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">figure out</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">to find the answer or the way to do&nbsp;something</span><span class="ex">“he figured out how to get hired by the Han River&nbsp;Group”</span></span></button><button class="flip" type="button" aria-pressed="false"><span class="front"><span class="w">trail behind</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">to be slower or less advanced than the&nbsp;others</span><span class="ex">“your child is trailing far behind the&nbsp;others”</span></span></button></div>
+  <h3 class="serif sub-h">Korean words in the book</h3>
+  <p class="tip">You will meet these again and again. Tap to see what they&nbsp;mean.</p>
+  <div class="words six"><button class="flip korean" type="button" aria-pressed="false"><span class="front"><span class="w">hagwon</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">a private school for extra lessons after the regular school&nbsp;day</span><span class="ex">Yun: “Maybe you have to change your&nbsp;hagwon.”</span></span></button><button class="flip korean" type="button" aria-pressed="false"><span class="front"><span class="w">gyopo</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">a Korean person who lives or grew up in another&nbsp;country</span><span class="ex">Yun calls the American teachers “Korean but not&nbsp;really.”</span></span></button><button class="flip korean" type="button" aria-pressed="false"><span class="front"><span class="w">umma</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">mom. Names with umma are used for mothers: “Mido-umma” is Mido’s&nbsp;mom</span><span class="ex">Helen signs her letter as&nbsp;“Mido-umma.”</span></span></button><button class="flip korean" type="button" aria-pressed="false"><span class="front"><span class="w">noraebang</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">a “song room” for singing karaoke with friends or&nbsp;coworkers</span><span class="ex">John does not mind noraebangs, but Helen dislikes the&nbsp;drinking.</span></span></button><button class="flip korean" type="button" aria-pressed="false"><span class="front"><span class="w">-ah / -ya</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">a friendly ending on a name when you call&nbsp;someone</span><span class="ex">“Yun-ah, we should&nbsp;go.”</span></span></button><button class="flip korean" type="button" aria-pressed="false"><span class="front"><span class="w">Na Teacher</span><span class="fh">tap for the meaning</span></span><span class="back" hidden><span class="def">in Korea, “Teacher” can go after the name as a respectful&nbsp;title</span><span class="ex">Helen writes: “Thank you, Na&nbsp;Teacher.”</span></span></button></div>
+  <h3 class="serif sub-h">Word challenges</h3>
+  <p class="tip">Two games to use the new&nbsp;words.</p>
+  <div class="taboos"><article class="card taboo"><span class="label">Taboo</span><div class="tw" data-w="gingerly"></div><p class="ban">Do not say: <b>carefully · careful · slow · soft</b></p><button class="btn ghost small tshow" type="button">Show the word</button></article><article class="card taboo"><span class="label">Taboo</span><div class="tw" data-w="formidable"></div><p class="ban">Do not say: <b>strong · scary · impressive · student</b></p><button class="btn ghost small tshow" type="button">Show the word</button></article><article class="card taboo"><span class="label">Taboo</span><div class="tw" data-w="perplexed"></div><p class="ban">Do not say: <b>confused · puzzled · understand · lost</b></p><button class="btn ghost small tshow" type="button">Show the word</button></article></div>
+  <div class="chal"><article class="card"><span class="label">Challenge</span><h3>Two truths and a lie</h3><p>Say three sentences about last weekend. Use one new word in each sentence. Two are true and one is false. The others guess the lie and ask one follow-up&nbsp;question.</p></article><article class="card"><span class="label">Challenge</span><h3>Four-sentence story</h3><p>Tell a story about a new student on the first day at a new school. Use four words from the cards. Other people raise a hand when they hear one of the&nbsp;words.</p></article></div>
+</section>
+
+<section class="step" id="c1-quotes">
+  <div class="sec-head"><span class="badge">Step 4 · 8 min</span><h2>Close reading: six lines</h2></div>
+  <p class="intro">Tap “Think about it” for a question. Use “Add to notes” to save a line.</p>
+  <div class="quotes"><article class="card quote"><blockquote>You erased the error, so now no one can learn from what you did&nbsp;wrong.</blockquote><p class="ctx">Mr. Na, after Mido erases her&nbsp;mistake</p><div class="reveal" hidden>Is learning from a mistake in front of everyone a good lesson or a way to <mark class="k">shame</mark> someone? What would a better lesson look like?</div><div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Think about it</button><button class="btn ghost small an" type="button">Add to notes</button></div></article><article class="card quote"><blockquote>…or if the teacher had an understanding with your&nbsp;mother.</blockquote><p class="ctx">The narrator, about how to avoid being&nbsp;hit</p><div class="reveal" hidden>What does this line say about the <mark class="k">envelope</mark> and about who gets treated well at school?</div><div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Think about it</button><button class="btn ghost small an" type="button">Add to notes</button></div></article><article class="card quote"><blockquote>Teachers have to eat, too, so they do these shameful&nbsp;things.</blockquote><p class="ctx">John Koh, about the&nbsp;envelope</p><div class="reveal" hidden>John says “shameful,” but he also says teachers have to eat. Does he <mark class="k">blame</mark> the teacher, the parents or the system?</div><div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Think about it</button><button class="btn ghost small an" type="button">Add to notes</button></div></article><article class="card quote"><blockquote>This was their joke—the comedy of their&nbsp;love.</blockquote><p class="ctx">The narrator, about Helen and&nbsp;John</p><div class="reveal" hidden>Why do Helen and John <mark class="k">laugh</mark> at hard things? Does humor help a couple or hide a&nbsp;problem?</div><div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Think about it</button><button class="btn ghost small an" type="button">Add to notes</button></div></article><article class="card quote"><blockquote>You set yourself apart far too much, and you can’t do that&nbsp;anymore.</blockquote><p class="ctx">Sonya to Helen, before coffee&nbsp;hour</p><div class="reveal" hidden>Is Sonya giving <mark class="k">advice</mark> or giving an order? Who gets to decide how much you mix with&nbsp;others?</div><div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Think about it</button><button class="btn ghost small an" type="button">Add to notes</button></div></article><article class="card quote"><blockquote>A child’s sacrifice in exchange for a&nbsp;miracle.</blockquote><p class="ctx">Pastor Kim, in his&nbsp;sermon</p><div class="reveal" hidden>Who in the story gives something up for a child, or asks a child to? Is that sacrifice or <mark class="k">pressure</mark>?</div><div class="qactions"><button class="btn ghost small rv" type="button" aria-expanded="false">Think about it</button><button class="btn ghost small an" type="button">Add to notes</button></div></article></div>
+</section>
+
+<section class="step" id="c1-discuss">
+  <div class="sec-head"><span class="badge">Step 5 · 15 min</span><h2>Let’s discuss</h2></div>
+  <p class="tip">You do not need every question. Choose <b>the ones your group likes</b>. Tick a question when you have talked about&nbsp;it.</p>
+  <div class="progress"><span id="progTxt">0 of 12 discussed</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="round"><h3 class="serif">Round 1 · Understanding <small>about 3 min</small></h3><div class="q"><span class="qn">1</span><div><div class="qt">Why does Mr. Na punish Mido, and what does he say about erasing her&nbsp;mistake?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about the chalkboard and his word&nbsp;“cowardice.”</div></div></div><div class="q"><span class="qn">2</span><div><div class="qt">What does Helen put in the envelope, and why does she leave a white corner&nbsp;showing?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Remember where she puts it and how she gets enough&nbsp;money.</div></div></div><div class="q"><span class="qn">3</span><div><div class="qt">What does Shin ask John to do about Danbi, and why is this hard for&nbsp;John?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about who is the boss and who is the&nbsp;friend.</div></div></div></div><div class="round"><h3 class="serif">Round 2 · Digging deeper <small>about 8 min</small></h3><div class="q"><span class="qn">4</span><div><div class="qt">Yun is polite in class but swears in the washroom. Do you think everybody has two faces? Do&nbsp;you?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about “homeroom” and&nbsp;“washroom.”</div></div></div><div class="q"><span class="qn">5</span><div><div class="qt">Is an envelope for a teacher a gift, a payment or a duty? What changes if the teacher is poorly&nbsp;paid?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Mr. Na takes almost four hours of trains each&nbsp;day.</div></div></div><div class="q"><span class="qn">6</span><div><div class="qt">Mr. Na is angry about the Kohs’ apartment even though Helen is polite and nervous. Why does he feel this&nbsp;way?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about the home he wishes his own children&nbsp;had.</div></div></div><div class="q"><span class="qn">7</span><div><div class="qt">Sonya says, “Even if you have to borrow the money.” Would you borrow money for a child’s education? What would you not borrow&nbsp;for?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about the waitlist and who is paying for Eagle&nbsp;Academy.</div></div></div><div class="q"><span class="qn">8</span><div><div class="qt">Mido does not know who Pastor Kim is talking to when he mentions pushy parents. Who do you think he means, and&nbsp;why?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>The sermon is about Molech, an ancient god who demanded&nbsp;children.</div></div></div></div><div class="round"><h3 class="serif">Round 3 · Your world <small>about 4 min</small></h3><div class="q"><span class="qn">9</span><div><div class="qt">The Kohs have lived in New Jersey, Seoul, Sydney and Seoul again. What do children gain and lose when they move so&nbsp;often?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about Mido’s friendships and her&nbsp;language.</div></div></div><div class="q"><span class="qn">10</span><div><div class="qt">Mido’s teachers say she is a fine student but worry she has no friends. Which matters more at school, grades or&nbsp;friends?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Compare how Mido and Yun spend their&nbsp;time.</div></div></div><div class="q"><span class="qn">11</span><div><div class="qt">Helen runs the money and John likes problems he can solve on paper. How do couples you know share the family&nbsp;jobs?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about who talks to the teacher and who stays out of&nbsp;it.</div></div></div><div class="q"><span class="qn">12</span><div><div class="qt">The boys study until one in the morning and Mido does homework on the floor. Is there something like a hagwon in your country? Is it help or&nbsp;pressure?</div><div class="qrow"><button class="btn ghost small hn" type="button">Hint</button><button class="btn ghost small an" type="button">Add to notes</button><label class="chk"><input type="checkbox" class="dn"> Discussed</label></div><div class="hint" hidden>Think about what Mido says about “pushy”&nbsp;parents.</div></div></div></div>
+
+  <h3 class="serif sub-h">Take a side</h3>
+  <p class="tip">Choose a button, then explain your choice in one&nbsp;sentence.</p>
+  <div class="debates"><article class="card deb"><p class="st">Teachers should never hit students, even if it makes them study&nbsp;harder.</p><div class="votes"><button class="vote" type="button">Agree</button><button class="vote" type="button">Disagree</button><button class="vote" type="button">It depends</button></div><div class="dnote" hidden><p class="tip" style="margin:.7rem 0 .5rem">Now explain your choice in one sentence.</p><button class="btn ghost small an" type="button">Add to notes</button></div></article><article class="card deb"><p class="st">Moving to a new country every few years makes a child&nbsp;stronger.</p><div class="votes"><button class="vote" type="button">Agree</button><button class="vote" type="button">Disagree</button><button class="vote" type="button">It depends</button></div><div class="dnote" hidden><p class="tip" style="margin:.7rem 0 .5rem">Now explain your choice in one sentence.</p><button class="btn ghost small an" type="button">Add to notes</button></div></article><article class="card deb"><p class="st">If your boss is also your friend, you should help him with a problem, even when it feels&nbsp;wrong.</p><div class="votes"><button class="vote" type="button">Agree</button><button class="vote" type="button">Disagree</button><button class="vote" type="button">It depends</button></div><div class="dnote" hidden><p class="tip" style="margin:.7rem 0 .5rem">Now explain your choice in one sentence.</p><button class="btn ghost small an" type="button">Add to notes</button></div></article></div>
+
+  <h3 class="serif sub-h">Act it out</h3>
+  <p class="tip">Two people play a scene for one minute. The others guess what each person&nbsp;wants.</p>
+  <div class="scenes"><article class="card scene"><span class="label">Scene</span><h3>At the door</h3><p>Mr. Na visits the Kohs’&nbsp;apartment.</p><button class="btn ghost small sc" type="button">Show the scene</button><div class="roles" hidden><p><b>Helen:</b> you want to help Mido and you are nervous. Ask what Mido needs.</p><p><b>Mr. Na:</b> you want extra payment, but you cannot ask directly. Hint at it.</p></div></article><article class="card scene"><span class="label">Scene</span><h3>In the washroom</h3><p>Yun and Mido, right after the&nbsp;ruler.</p><button class="btn ghost small sc" type="button">Show the scene</button><div class="roles" hidden><p><b>Yun:</b> you are angry and want to protect Mido. Give her advice.</p><p><b>Mido:</b> you are shy and your hands hurt. Answer in very few words.</p></div></article><article class="card scene"><span class="label">Scene</span><h3>At coffee hour</h3><p>Sonya pushes Helen to talk to&nbsp;Nari.</p><button class="btn ghost small sc" type="button">Show the scene</button><div class="roles" hidden><p><b>Sonya:</b> you are sure you know what is best. Tell Helen what to do.</p><p><b>Helen:</b> you feel uncomfortable. Say yes politely, but show your doubts.</p></div></article></div>
+
+  <div class="card game" id="game">
+    <h3>Bonus game: who is it?</h3>
+    <p class="tip" style="margin:0">Choose the right answer. Two rounds of&nbsp;three.</p>
+    <div class="ghead"><div class="gsteps" id="gSteps"><span class="on" data-r="1">Round 1</span><span data-r="2">Round 2</span><span data-r="3">Final score</span></div><div class="gscore" id="gScore">Score: 0 / 6</div></div>
+    <div class="gr" data-r="1"><div class="gq" data-a="Yun Kim"><p class="gt">1. Who is the classroom president who takes care of&nbsp;Mido?</p><div class="tfrow"><button class="tf" type="button" data-v="Bora Kang">Bora Kang</button><button class="tf" type="button" data-v="Yun Kim">Yun Kim</button><button class="tf" type="button" data-v="Danbi Jung">Danbi Jung</button></div><div class="fb" hidden aria-live="polite"><span class="vr"></span><b>The answer is Yun Kim.</b> Yun sits right behind Mido and invites her to Eagle Academy.</div></div><div class="gq" data-a="Mr. Na"><p class="gt">2. Who takes almost four hours of trains every day to get to&nbsp;work?</p><div class="tfrow"><button class="tf" type="button" data-v="Mr. Na">Mr. Na</button><button class="tf" type="button" data-v="John Koh">John Koh</button><button class="tf" type="button" data-v="Pastor Kim">Pastor Kim</button></div><div class="fb" hidden aria-live="polite"><span class="vr"></span><b>The answer is Mr. Na.</b> He says it is hard to see his own children during the week.</div></div><div class="gq" data-a="Sonya"><p class="gt">3. Who used to fix noodles for her brother and sister when they&nbsp;studied?</p><div class="tfrow"><button class="tf" type="button" data-v="Helen">Helen</button><button class="tf" type="button" data-v="Nari">Nari</button><button class="tf" type="button" data-v="Sonya">Sonya</button></div><div class="fb" hidden aria-live="polite"><span class="vr"></span><b>The answer is Sonya.</b> Helen remembers that her older sister took care of them.</div></div><div class="gsum" hidden><p class="gres"></p><button class="btn gnext" type="button">Start Round 2</button></div></div>
+    <div class="gr" data-r="2" hidden><div class="gq" data-a="Taehun Shin"><p class="gt">4. Who asks John to push a young coworker&nbsp;away?</p><div class="tfrow"><button class="tf" type="button" data-v="Chairman Mun">Chairman Mun</button><button class="tf" type="button" data-v="Mr. Na">Mr. Na</button><button class="tf" type="button" data-v="Taehun Shin">Taehun Shin</button></div><div class="fb" hidden aria-live="polite"><span class="vr"></span><b>The answer is Taehun Shin.</b> Shin says he cannot do it himself and asks John to make something up.</div></div><div class="gq" data-a="Nari"><p class="gt">5. Who offers to try to reach the president of Eagle&nbsp;Academy?</p><div class="tfrow"><button class="tf" type="button" data-v="Nari">Nari</button><button class="tf" type="button" data-v="Helen">Helen</button><button class="tf" type="button" data-v="Sonya">Sonya</button></div><div class="fb" hidden aria-live="polite"><span class="vr"></span><b>The answer is Nari.</b> She hands Helen her business card with both hands.</div></div><div class="gq" data-a="The Kohs lived in Sydney for almost six years."><p class="gt">6. Which sentence is&nbsp;true?</p><div class="tfrow"><button class="tf" type="button" data-v="Mido was born in Sydney.">Mido was born in Sydney.</button><button class="tf" type="button" data-v="The Kohs lived in Sydney for almost six years.">The Kohs lived in Sydney for almost six years.</button><button class="tf" type="button" data-v="Mido wears glasses like Bo.">Mido wears glasses like Bo.</button></div><div class="fb" hidden aria-live="polite"><span class="vr"></span><b>The answer is The Kohs lived in Sydney for almost six years..</b> Mido was born in New Jersey, and Bo is the one with glasses.</div></div><div class="gsum" hidden><p class="gres"></p><button class="btn gnext" type="button">See my final score</button></div></div>
+    <div class="gr gfinal" data-r="3" hidden><div class="bigscore" id="gBig">0 / 6</div><p id="gMsg"></p><button class="btn" id="gAgain" type="button">Play again</button></div>
+  </div>
+</section>
+
+<section class="step" id="c1-wrap">
+  <div class="sec-head"><span class="badge">Step 6 · 5 min</span><h2>Wrap-up</h2></div>
+  <p class="intro">Before we stop, share one thought&nbsp;each.</p>
+  <div class="wrapgrid">
+    <div class="card"><h3>Predictions</h3><ul><li>Will Mido start at Eagle Academy? What could go right or&nbsp;wrong?</li><li>What will Danbi do next, and will John lose his&nbsp;job?</li><li>Which character do you think will change the most in the next&nbsp;chapters?</li></ul><div class="pick-bar"><button class="btn small" id="predNote" type="button">Add these to my notes</button></div></div>
+    <div class="card locked"><span class="label">Next time</span><h3>Chapters 5 to 7</h3><p>Coming soon. We will add them as soon as we have read&nbsp;them.</p></div>
+  </div>
+</section>
+
+<footer class="foot">Based on the club’s reading highlights from American Hagwon by Min Jin Lee.</footer>
+</main>
+
+<button id="notesFab" type="button">✎ My notes</button>
+<aside id="notes" hidden aria-label="My notes">
+  <div id="notesHead"><span>✎ My notes <span class="hint2">· drag me</span></span><button class="btn ghost small" id="notesClose" type="button">Close</button></div>
+  <div class="tools" id="tools">
+    <button data-cmd="bold" type="button" title="Bold"><b>B</b></button><button data-cmd="underline" type="button" title="Underline"><u>U</u></button><span class="sep"></span>
+    <button class="sw" data-hl="#FFF176" style="background:#FFF176" type="button" title="Yellow"></button><button class="sw" data-hl="#B9F6CA" style="background:#B9F6CA" type="button" title="Green"></button><button class="sw" data-hl="#BBDEFB" style="background:#BBDEFB" type="button" title="Blue"></button><button class="sw" data-hl="#F8BBD0" style="background:#F8BBD0" type="button" title="Pink"></button><span class="sep"></span>
+    <button data-st="⭐ " type="button" title="Great">⭐</button><button data-st="💡 " type="button" title="Idea">💡</button><button data-st="❓ " type="button" title="Question">❓</button><button data-st="🔊 " type="button" title="Pronunciation">🔊</button><button data-st="✏️ " type="button" title="Grammar">✏️</button><button data-st="📖 " type="button" title="Vocabulary">📖</button>
+  </div>
+  <div id="editor" contenteditable="true" spellcheck="true" aria-label="Notes"></div>
+  <div class="nfoot"><span class="sv" id="saved">Saved on this device</span><button class="btn small" id="savePdf" type="button">Save PDF</button><button class="btn ghost small" id="clearAll" type="button">Clear all</button></div>
+</aside>
+<div id="toast" hidden></div>
+<section id="printNotes"><div class="pbar"><span>American Hagwon · My notes</span><a id="pLink" href="#">Open the lesson</a></div><div class="pbody" id="pBody"></div></section>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* router */
+function route(){var h=location.hash||"#home";var views=["session1","characters"];var cur=views.indexOf(h.slice(1))>=0?h.slice(1):(h==="#home"||!h||h==="#"?"home":(window._cur||"home"));window._cur=cur;$("#home").style.display=cur==="home"?"":"none";views.forEach(function(v){$("#"+v).style.display=cur===v?"block":"none"});$("#notesFab").style.display=cur==="home"?"none":"";if(cur==="home")$("#notes").hidden=true;
+  if(!window._go)window.scrollTo(0,0);window._go=null}
+window.addEventListener("hashchange",route);route();
+/* in-page links: scroll, never change the address */
+$$(".nav a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var el=document.getElementById(a.getAttribute("href").slice(1));if(el)el.scrollIntoView()})});
+/* scrollspy */
+var links=$$(".nav a");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});$$(".step").forEach(function(s){io.observe(s)})}
+/* toast */
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},1600)}
+/* notes */
+var ed=$("#editor"),KEY="hagwon-notes-v1";
+try{ed.innerHTML=localStorage.getItem(KEY)||""}catch(e){}
+function save(){try{localStorage.setItem(KEY,ed.innerHTML);$("#saved").textContent="Saved on this device"}catch(e){$("#saved").textContent="Not saved"}}
+ed.addEventListener("input",save);
+function openNotes(){$("#notes").hidden=false;$("#notesFab").style.display="none"}
+$("#notesFab").addEventListener("click",function(){openNotes();ed.focus()});
+$("#notesClose").addEventListener("click",function(){$("#notes").hidden=true;$("#notesFab").style.display=""});
+$$("#tools [data-cmd]").forEach(function(b){b.addEventListener("mousedown",function(e){e.preventDefault();document.execCommand(b.getAttribute("data-cmd"));save()})});
+$$("#tools [data-hl]").forEach(function(b){b.addEventListener("mousedown",function(e){e.preventDefault();document.execCommand("hiliteColor",false,b.getAttribute("data-hl"));save()})});
+$$("#tools [data-st]").forEach(function(b){b.addEventListener("mousedown",function(e){e.preventDefault();ed.focus();document.execCommand("insertText",false,b.getAttribute("data-st"));save()})});
+function addNote(t){var d=document.createElement("div");d.textContent="• "+t.replace(/\s+/g," ").trim();ed.appendChild(d);save();toast("Added to your notes");if($("#notes").hidden)openNotes()}
+document.addEventListener("click",function(e){var b=e.target.closest(".an");if(!b)return;var c=b.closest(".q,.quote,.deb,.fav");var t=c?($(".qt,blockquote,.st,.fwho",c)||{}).textContent:"";if(c&&c.classList.contains("quote"))t="“"+t.trim()+"”";addNote(t)});
+$("#predNote").addEventListener("click",function(){$$("#c1-wrap li").forEach(function(l){addNote("Prediction: "+l.textContent)})});
+$("#clearAll").addEventListener("click",function(){if(confirm("Clear all your notes?")){ed.innerHTML="";save()}});
+$("#savePdf").addEventListener("click",function(){$("#pBody").innerHTML=ed.innerHTML||"<p>(No notes yet)</p>";$("#pLink").href=location.href.split("#")[0]+"#session1";window.print()});
+/* drag */
+(function(){var box=$("#notes"),h=$("#notesHead"),ox,oy,dr=false;
+h.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;dr=true;var r=box.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;box.style.left=r.left+"px";box.style.top=r.top+"px";box.style.right="auto";box.style.bottom="auto";h.setPointerCapture(e.pointerId)});
+h.addEventListener("pointermove",function(e){if(!dr)return;var x=Math.max(0,Math.min(window.innerWidth-80,e.clientX-ox)),y=Math.max(0,Math.min(window.innerHeight-50,e.clientY-oy));box.style.left=x+"px";box.style.top=y+"px"});
+h.addEventListener("pointerup",function(){dr=false})})();
+/* warm-up pick */
+$("#pickBtn").addEventListener("click",function(){var cs=$$("#pick .card");cs.forEach(function(c){c.classList.remove("hot")});var i=0,n=0,iv=setInterval(function(){cs.forEach(function(c){c.classList.remove("hot")});cs[i%cs.length].classList.add("hot");i++;n++;if(n>7+Math.floor(Math.random()*3)){clearInterval(iv)}},170)});
+/* flips */
+$$(".flip").forEach(function(f){f.addEventListener("click",function(){var b=$(".back",f),fr=$(".front",f),on=b.hidden;b.hidden=!on;fr.hidden=on;f.setAttribute("aria-pressed",on)})});
+/* reveals / hints */
+document.addEventListener("click",function(e){var b=e.target.closest(".rv");if(b){var r=b.closest(".quote,.fav").querySelector(".reveal");if(r){r.hidden=!r.hidden;b.setAttribute("aria-expanded",!r.hidden)}}
+ var h=e.target.closest(".hn");if(h){var x=h.closest(".q").querySelector(".hint");x.hidden=!x.hidden}
+ var t=e.target.closest(".tshow");if(t){var w=t.parentNode.querySelector(".tw");var hid=w.getAttribute("data-h")==="1";w.setAttribute("data-h",hid?"0":"1");w.textContent=hid?w.getAttribute("data-w"):"• • • • •";t.textContent=hid?"Hide the word":"Show the word"}
+ var v=e.target.closest(".vote");if(v){var c=v.closest(".deb");$$(".vote",c).forEach(function(z){z.classList.remove("on")});v.classList.add("on");$(".dnote",c).hidden=false}
+ var s=e.target.closest(".sc");if(s){var r2=s.parentNode.querySelector(".roles");r2.hidden=!r2.hidden;s.textContent=r2.hidden?"Show the scene":"Hide the scene"}});
+$$(".tw").forEach(function(w){w.setAttribute("data-h","1");w.textContent="• • • • •"});
+/* progress */
+var dn=$$(".dn");function prog(){var n=dn.filter(function(c){return c.checked}).length;$("#progTxt").textContent=n+" of "+dn.length+" discussed";$("#progBar").style.width=(100*n/dn.length)+"%";dn.forEach(function(c){c.closest(".q").classList.toggle("done",c.checked)})}
+dn.forEach(function(c){c.addEventListener("change",prog)});prog();
+/* game */
+var score=0,answered=0,gq=$$("#game .gq");
+$$("#game .tf").forEach(function(b){b.addEventListener("click",function(){var q=b.closest(".gq");if(q.getAttribute("data-done"))return;q.setAttribute("data-done","1");var ok=b.getAttribute("data-v")===q.getAttribute("data-a");$$(".tf",q).forEach(function(x){if(x.getAttribute("data-v")===q.getAttribute("data-a"))x.classList.add("ok")});if(!ok)b.classList.add("no");else score++;answered++;var f=$(".fb",q);f.hidden=false;$(".vr",f).textContent=ok?"✔ Yes! ":"✘ Not quite. ";$("#gScore").textContent="Score: "+score+" / 6";
+ var gr=q.closest(".gr"),all=$$(".gq",gr);if(all.every(function(x){return x.getAttribute("data-done")})){var sm=$(".gsum",gr);sm.hidden=false;var c=all.filter(function(x){return $(".ok.tf",x)&&!$(".no",x)}).length;$(".gres",sm).textContent="This round: "+c+" / 3"}})});
+$$("#game .gnext").forEach(function(b){b.addEventListener("click",function(){var gr=b.closest(".gr"),r=+gr.getAttribute("data-r")+1;gr.hidden=true;$('#game .gr[data-r="'+r+'"]').hidden=false;$$("#gSteps span").forEach(function(s){s.classList.toggle("on",+s.getAttribute("data-r")===r)});if(r===3){$("#gBig").textContent=score+" / 6";$("#gMsg").textContent=score>=5?"Excellent! You know this story very well.":score>=3?"Good work! Check the chapters again for the rest.":"Nice try! Look at Who is who and try again."}})});
+$("#gAgain").addEventListener("click",function(){score=0;$("#gScore").textContent="Score: 0 / 6";$$("#game .gq").forEach(function(q){q.removeAttribute("data-done");$(".fb",q).hidden=true;$$(".tf",q).forEach(function(x){x.classList.remove("ok","no")})});$$("#game .gsum").forEach(function(s){s.hidden=true});$$("#game .gr").forEach(function(g){g.hidden=g.getAttribute("data-r")!=="1"});$$("#gSteps span").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-r")==="1")})});
+/* map */
+var DET={"mido": {"n": "Mido Koh", "r": "The youngest child, thirteen", "b": ["Quiet, watchful and good at learning by observing", "Has always had trouble making friends", "Was hit by Mr. Na in her first week", "Wants to be unnoticed"]}, "helen": {"n": "Helen Koh", "r": "Mido’s mother", "b": ["Born Cho Hejin; runs the family money and works as a sales associate", "Hides an envelope of money for Mr. Na", "Sonya’s younger sister", "Says, “The Lord provides.”"]}, "john": {"n": "John Koh", "r": "Mido’s father", "b": ["A former math major with a steady job", "Works for his old friend Shin", "Says teachers have to eat, too", "Avoids drinking at work dinners"]}, "bo": {"n": "Bo and DH", "r": "Mido’s brothers", "b": ["Bo has worn glasses since he was a toddler", "They share the biggest bedroom", "They study at the living-room table with Mido, past midnight"]}, "yun": {"n": "Yun Kim", "r": "Classroom president", "b": ["Sits right behind Mido", "Polite in class and very different in the washroom", "Studies at Eagle Academy", "Quickly adopts Mido as her friend"]}, "eagle": {"n": "Eagle Academy", "r": "An American-run hagwon", "b": ["Teachers: Sean Teacher and Henry Teacher, described as gyopo", "Has a long waitlist and a good English program", "President: Dr. Tom Song", "Sonya says the Kohs must get a place, even by borrowing money"]}, "na": {"n": "Mr. Na", "r": "Homeroom and math teacher", "b": ["Has 46 students in his class", "Hits students’ hands with a “golden ruler”", "Spends almost four hours a day on the train to work", "Visits the Kohs’ home and gets an envelope"]}, "nari": {"n": "Nari and Joonho", "r": "Yun’s parents", "b": ["Own three convenience stores and share two buildings with a partner", "Nari did not go to college and is younger than the sisters", "They bristle at insults from rich, educated people", "Nari gives Helen her business card and offers to contact Eagle Academy"]}, "shin": {"n": "Taehun Shin", "r": "John’s boss and oldest friend", "b": ["A director at Han River Industrials &amp; Trading", "Called John back from Sydney", "Cannot control his feelings for Danbi", "Never treats John as an equal"]}, "danbi": {"n": "Danbi Jung", "r": "New coworker, twenty-four", "b": ["Has “big ideas” and big plans", "Sits beside Shin at the dinner", "Asks Shin to fire Manager Koh", "Shin says she is different from the others"]}, "mary": {"n": "Mary Shin", "r": "Shin’s wife", "b": ["Was scouted for a beauty pageant", "Was Helen’s friend in New Jersey", "Has three sons with Shin", "Knows more than she says"]}, "sonya": {"n": "Sonya Cho", "r": "Helen’s older sister", "b": ["Rich and stylish, an elder at a big church", "Once worked as Chairman Mun’s secretary", "Pushes Helen to “stop setting herself apart”", "Used to cook noodles for her younger siblings"]}, "yong": {"n": "Yong-gil Mun", "r": "Sonya’s husband", "b": ["Adopted by Chairman Mun to run his real estate business", "Also an elder at Kingdom Presbyterian", "Talks politely with John"]}, "sons": {"n": "Seungman and Jiman", "r": "Sonya’s sons, Mido’s cousins", "b": ["Seungman is the older brother and smiles brightly at his aunt and uncle", "Jiman is in his first year of high school", "They talk with Bo and DH at coffee hour"]}, "mun": {"n": "Chairman Mun", "r": "Sonya’s former boss", "b": ["A childless real estate businessman", "Chose Sonya to marry his adopted son", "Convinced Pastor Kim to marry the couple", "Likes Sonya’s company more than anyone’s"]}, "kim": {"n": "Pastor Kim", "r": "Minister of Kingdom Presbyterian", "b": ["About three thousand people attend his services", "Studied at Princeton and is fully bilingual", "Preaches about ancient child sacrifice", "Is “hard not to like”"]}};var EDG=[["mido", "helen", "mother"], ["mido", "john", "father"], ["mido", "bo", "brothers"], ["mido", "yun", "friend"], ["mido", "na", "teacher"], ["yun", "eagle", "studies at"], ["nari", "yun", "parents"], ["helen", "sonya", "sisters"], ["john", "shin", "boss and friend"], ["shin", "danbi", "close to"], ["shin", "mary", "wife"], ["sonya", "yong", "married"], ["yong", "sons", "sons"], ["yong", "mun", "adopted by"], ["mun", "kim", "arranged the wedding"]];
+function sel(id){var nds=$$("svg.map .nd"),eds=$$("svg.map .ed");var conn={};conn[id]=1;EDG.forEach(function(e){if(e[0]===id)conn[e[1]]=1;if(e[1]===id)conn[e[0]]=1});
+ nds.forEach(function(n){var k=n.getAttribute("data-id");n.classList.toggle("dim",!conn[k]);n.classList.toggle("sel",k===id)});
+ eds.forEach(function(e){var on=e.getAttribute("data-a")===id||e.getAttribute("data-b")===id;e.classList.toggle("dim",!on)});
+ var d=DET[id];var names=EDG.filter(function(e){return e[0]===id||e[1]===id}).map(function(e){var o=e[0]===id?e[1]:e[0];return DET[o].n+" ("+e[2]+")"});
+ $("#detail").innerHTML="<h3 class=\"serif\">"+d.n+"</h3><p class=\"role\">"+d.r+"</p><ul>"+d.b.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul><p class=\"links\">Connected to: "+names.join(" · ")+"</p>"}
+function clear(){$$("svg.map .dim").forEach(function(n){n.classList.remove("dim")});$$("svg.map .sel").forEach(function(n){n.classList.remove("sel")});$("#detail").innerHTML="<p class=\"tip\" style=\"margin:0\">Tap a name on the map. The other people fade, so you can see only the connections.</p>"}
+$$("svg.map .nd").forEach(function(n){function go(){var id=n.getAttribute("data-id");if(n.classList.contains("sel"))clear();else{clear();sel(id)}}n.addEventListener("click",go);n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+/* people filter */
+$$("#chipbar .fchip").forEach(function(c){c.addEventListener("click",function(){$$("#chipbar .fchip").forEach(function(x){x.classList.toggle("on",x===c)});var f=c.getAttribute("data-f");$$(".group").forEach(function(g){g.hidden=!(f==="all"||g.getAttribute("data-g")===f)});})});
+})();
+</script>
+</body>
+</html>

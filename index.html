@@ -15,7 +15,10 @@ h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:0;font-weight:400}
 .sub{margin:12px auto 0;max-width:40ch;color:#E3CFC0;font-family:system-ui,sans-serif;font-size:1.05rem}
 main{max-width:880px;margin:0 auto;padding:36px 16px 56px}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
-@media (max-width:620px){.shelf{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 auto}}
+.shelf.one{grid-template-columns:minmax(0,340px);justify-content:center}
+h2.sh{font:700 1.1rem/1 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 22px;text-align:center}
+h2.sh.fin{margin-top:56px}
+@media (max-width:620px){.shelf,.shelf.one{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 auto}}
 a.book{display:block;text-decoration:none;color:inherit;text-align:center}
 .cover{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;background:#ddd;border-radius:4px 10px 10px 4px;box-shadow:-6px 7px 0 rgba(0,0,0,.16),0 18px 34px rgba(0,0,0,.28);transition:transform .25s,box-shadow .25s}
 a.book:hover .cover,a.book:focus-visible .cover{transform:translateY(-8px) rotate(-1deg)}
@@ -30,8 +33,13 @@ footer{text-align:center;color:var(--muted);font:.95rem system-ui,sans-serif;pad
 <body>
 <header class="top"><p class="eyebrow">Book Club</p><h1>TMC Book Club</h1><p class="sub">Tap a book cover to open its discussion&nbsp;page.</p></header>
 <main>
+<h2 class="sh">Reading now</h2>
+<div class="shelf one">
+<a class="book" href="american-hagwon.html"><img class="cover" src="covers/american-hagwon.jpg" alt="American Hagwon by Min Jin Lee" width="520" height="780"><div class="t">American Hagwon</div><div class="a">Min Jin Lee</div><span class="chip now">Reading now</span></a>
+</div>
+<h2 class="sh fin">Finished</h2>
 <div class="shelf">
-<a class="book" href="peck-and-peck.html"><img class="cover" src="covers/peck-and-peck.jpg" alt="Peck &amp; Peck by Bonnie Garmus" width="520" height="784"><div class="t">Peck &amp; Peck</div><div class="a">Bonnie Garmus</div><span class="chip now">Reading now</span></a>
+<a class="book" href="peck-and-peck.html"><img class="cover" src="covers/peck-and-peck.jpg" alt="Peck &amp; Peck by Bonnie Garmus" width="520" height="784"><div class="t">Peck &amp; Peck</div><div class="a">Bonnie Garmus</div><span class="chip">Finished</span></a>
 <a class="book" href="whistler.html"><img class="cover" src="covers/whistler.jpg" alt="Whistler by Ann Patchett" width="520" height="789"><div class="t">Whistler</div><div class="a">Ann Patchett</div><span class="chip">Finished</span></a>
 <a class="book" href="guilty-by-definition.html"><img class="cover" src="covers/guilty-by-definition.jpg" alt="Guilty by Definition by Susie Dent" width="520" height="801"><div class="t">Guilty by Definition</div><div class="a">Susie Dent</div><span class="chip">Finished</span></a>
 <a class="book" href="yesteryear.html"><img class="cover" src="covers/yesteryear.jpg" alt="Yesteryear by Caro Claire Burke" width="520" height="801"><div class="t">Yesteryear</div><div class="a">Caro Claire Burke</div><span class="chip">Finished</span></a>
